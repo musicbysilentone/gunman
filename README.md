@@ -5,6 +5,10 @@ four layers (Transient, Noise, Body, Sub), a sample-FX stage (The Torture) and a
 (The Ritual). Every MIDI note re-renders the whole gun in the background, re-tuned to the note
 (everything except Transient and Noise follows the pitch). Export the result as a 24-bit WAV or drag it straight into your DAW.
 
+## Updates
+
+GUNMAN checks this repository's latest GitHub Release when its window opens (once per DAW session). If a newer version exists, an **UPDATE** button appears in the header; it downloads the zip for your OS into Downloads – close the DAW and run the installer inside.
+
 ## Download
 
 Builds are made by GitHub Actions on every push to `main`:
@@ -46,6 +50,6 @@ Use `-DGUNMAN_JUCE_DIR=/path/to/JUCE` to build against a local JUCE checkout.
 
 ## Licences
 
-- Code: © silenTone. JUCE is used under its own licence (GPLv3 or a commercial JUCE licence – pick one before selling GUNMAN).
+- Code: © silenTone, licensed under the **GNU GPL v3** (see `LICENSE`) – required because GUNMAN is built on JUCE under its GPLv3 option.
 - Fonts: Pirata One, Cinzel, JetBrains Mono – SIL Open Font License (`Resources/Fonts/*OFL.txt`).
 - Samples: Kenney (CC0), Oculus Audio Pack 01 (CC BY 4.0 – credit required), GUNMAN synthesis. Details in `Library/CREDITS.md`.
