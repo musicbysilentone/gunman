@@ -241,7 +241,7 @@ inline Stereo renderGun (const Snapshot& p, const Sources& s, int note, const st
         const float lvl = p["bdLevel"];
         for (size_t i = 0; i < N; ++i) { pre.l[i] += x[i] * lvl; pre.r[i] += (i >= dl ? x[i - dl] : 0.0f) * lvl; }
     }
-    // ---- IV sub: steady sine (no decay) -> tube saturation -> compressor, so it crunches with the gun in MASH
+    // ---- IV sub: sine -> tube saturation -> compressor, then a linear pluck fade over the sub LENGTH
     if (audible ("sb"))
     {
         double ph = 0;
@@ -260,6 +260,9 @@ inline Stereo renderGun (const Snapshot& p, const Sources& s, int note, const st
         filter (sub, Biquad::lowpass, std::max (400.0, p["sbXover"] * 7.0)); // keep the tube grit, drop the fizz
         float pk = 0; for (auto v : sub) pk = std::max (pk, std::abs (v));
         if (pk > 1e-6f) for (auto& v : sub) v *= p["sbLevel"] / pk;
+        // pluck: full level at the start, linear fade to silence at the sub LENGTH (after the compressor so it stays linear)
+        const size_t sl = std::max<size_t> (1, (size_t) (p["sbLength"] / 1000.0 * kEngineRate));
+        for (size_t i = 0; i < N; ++i) sub[i] *= i < sl ? 1.0f - (float) i / (float) sl : 0.0f;
     }
     GUN_CANCEL_POINT
 

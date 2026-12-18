@@ -115,7 +115,7 @@ public:
         addKnobs (layerKnobs[0], { "trLevel", "trTone", "trPitch", "trDecay" }, juce::Colour (0xffd0646a));
         addKnobs (layerKnobs[1], { "nzLevel", "nzColor", "nzWidth", "nzDecay", "nzGate" }, juce::Colour (0xffbfb3ae));
         addKnobs (layerKnobs[2], { "bdLevel", "bdDrive", "bdFold", "bdWidth" }, juce::Colour (0xffc2454c));
-        addKnobs (layerKnobs[3], { "sbLevel", "sbPunch", "sbDrive", "sbComp", "sbXover" }, juce::Colour (0xffd8898d));
+        addKnobs (layerKnobs[3], { "sbLevel", "sbPunch", "sbLength", "sbDrive", "sbComp", "sbXover" }, juce::Colour (0xffd8898d));
 
         // ---- weapon
         addAndMakeVisible (outWave);
@@ -228,7 +228,7 @@ public:
                 auto tag = juce::Rectangle<int> (c.getX() + 8, c.getY() + 44, c.getWidth() - 16, 24);
                 g.setColour (line2); g.drawRect (tag);
                 g.setColour (dim); g.setFont (Fonts::m (10));
-                g.drawText (i == 2 ? "FROM YOUR SAMPLE" : "SINE > TUBE > COMP", tag, juce::Justification::centred);
+                g.drawText (i == 2 ? "FROM YOUR SAMPLE" : "PLUCK > TUBE > COMP", tag, juce::Justification::centred);
             }
         }
         for (auto* set : { &torture, &ritual })

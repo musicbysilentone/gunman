@@ -88,8 +88,8 @@ Každá vrstva má **M** (mute) a **S** (solo).
 **III BODY** – tvůj sample, přeladěný na notu.
 | LEVEL | DRIVE (0–48 dB) | FOLD (tanh ↔ sine-fold) | WIDTH (stereo šířka) |
 
-**IV SUB** – sinus na frekvenci noty, hraje stále stejně po celou délku → TUBE saturace → kompresor.
-| LEVEL | PUNCH (pitch úder 0–24 st) | TUBE (0–36 dB) | COMP (síla komprese) | X-OVER (40–300 Hz; Body pod touto frekvencí se ořízne) |
+**IV SUB** – pluck: sinus na frekvenci noty → TUBE saturace → kompresor → lineární fade-out přes LENGTH (vždy, nezávisle na délce gunu).
+| LEVEL | PUNCH (pitch úder 0–24 st) | LENGTH (20–2000 ms, lineární doznění) | TUBE (0–36 dB) | COMP (síla komprese) | X-OVER (40–300 Hz; Body pod touto frekvencí se ořízne) |
 
 ### The Weapon (výstup)
 | Knob | Funkce |

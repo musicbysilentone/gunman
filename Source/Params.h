@@ -31,7 +31,7 @@ inline const std::vector<FloatDef>& floatDefs()
         { "bdFold", "FOLD", 0, 1, .1f, false, Unit::pct }, { "bdWidth", "WIDTH", 0, 1, .3f, false, Unit::pct },
         // IV Sub
         { "sbLevel", "LEVEL", 0, 1, .7f, false, Unit::pct }, { "sbPunch", "PUNCH", 0, 24, 7, false, Unit::st },
-        { "sbDrive", "TUBE", 0, 36, 14, false, Unit::db }, { "sbComp", "COMP", 0, 1, .6f, false, Unit::pct }, { "sbXover", "X-OVER", 40, 300, 110, false, Unit::hz },
+        { "sbDrive", "TUBE", 0, 36, 14, false, Unit::db }, { "sbComp", "COMP", 0, 1, .6f, false, Unit::pct }, { "sbLength", "LENGTH", 20, 2000, 250, true, Unit::ms }, { "sbXover", "X-OVER", 40, 300, 110, false, Unit::hz },
         // The Weapon (macros + output)
         { "caliber", "CALIBER", -12, 12, 0, false, Unit::st }, { "recoil", "RECOIL", 0, 1, .5f, false, Unit::pct },
         { "carnage", "CARNAGE", 0, 1, .4f, false, Unit::pct }, { "length", "LENGTH", .1f, 2, .8f, false, Unit::sec },
