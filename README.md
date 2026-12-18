@@ -46,6 +46,6 @@ Use `-DGUNMAN_JUCE_DIR=/path/to/JUCE` to build against a local JUCE checkout.
 
 ## Licences
 
-- Code: © SilentOne. JUCE is used under its own licence (GPLv3 or a commercial JUCE licence – pick one before selling GUNMAN).
+- Code: © silenTone. JUCE is used under its own licence (GPLv3 or a commercial JUCE licence – pick one before selling GUNMAN).
 - Fonts: Pirata One, Cinzel, JetBrains Mono – SIL Open Font License (`Resources/Fonts/*OFL.txt`).
 - Samples: Kenney (CC0), Oculus Audio Pack 01 (CC BY 4.0 – credit required), GUNMAN synthesis. Details in `Library/CREDITS.md`.

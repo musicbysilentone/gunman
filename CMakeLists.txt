@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 cmake_policy(SET CMP0091 NEW)
-project(GUNMAN VERSION 1.1.0 LANGUAGES C CXX)
+project(GUNMAN VERSION 1.1.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -34,7 +34,7 @@ set_target_properties(GunmanData PROPERTIES POSITION_INDEPENDENT_CODE ON)
 # ---- Plugin -------------------------------------------------------------------------------
 if (GUNMAN_BUILD_PLUGIN)
     juce_add_plugin(GUNMAN
-        COMPANY_NAME            "SilentOne"
+        COMPANY_NAME            "silenTone"
         COMPANY_WEBSITE         "https://github.com/musicbysilentone/gunman"
         BUNDLE_ID               "com.silentone.gunman"
         PLUGIN_MANUFACTURER_CODE Slnt
