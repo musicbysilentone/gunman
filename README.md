@@ -29,6 +29,7 @@ Push a tag such as `v1.0.0` to publish the same zips as a GitHub Release.
 | `tools/HostTest.cpp`, `tools/UITest.cpp` | Dev tools: load the VST3 like a host, snapshot the GUI |
 | `Library/` | Factory sample library (see `Library/CREDITS.md`) |
 | `scripts/` | Installers and install notes packed into the release zips |
+| `docs/GUNMAN_Dokumentace.md` | Full user manual + technical spec (Czech) |
 
 ## Building locally
 

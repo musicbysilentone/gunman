@@ -61,6 +61,7 @@ jobs:
           Copy-Item -Recurse Library "$out/Library"
           Copy-Item scripts/install_windows.ps1, scripts/Install-GUNMAN.bat, scripts/INSTALL.txt $out
           Copy-Item Library/CREDITS.md "$out/CREDITS.md"
+          Copy-Item docs/GUNMAN_Dokumentace.md $out
           Compress-Archive -Path "$out/*" -DestinationPath "dist/${{ matrix.zip }}.zip"
 
       - name: Sign ad-hoc + package (macOS)
@@ -72,7 +73,7 @@ jobs:
           codesign --force --deep --sign - "$out/GUNMAN.vst3"
           lipo -info "$out/GUNMAN.vst3/Contents/MacOS/GUNMAN"
           cp -R Library "$out/Library"
-          cp scripts/install_mac.command scripts/INSTALL.txt Library/CREDITS.md "$out/"
+          cp scripts/install_mac.command scripts/INSTALL.txt Library/CREDITS.md docs/GUNMAN_Dokumentace.md "$out/"
           chmod +x "$out/install_mac.command"
           (cd dist && ditto -c -k --keepParent GUNMAN "${{ matrix.zip }}.zip")
 
