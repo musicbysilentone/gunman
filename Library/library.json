@@ -1,0 +1,2841 @@
+{
+  "version": 1,
+  "name": "GUNMAN Factory Library",
+  "format": {
+    "sampleRate": 48000,
+    "bitDepth": 24,
+    "peakNormalizeDb": -1.0
+  },
+  "attribution": [
+    "Kenney - Impact Sounds & Interface Sounds, CC0 1.0 (www.kenney.nl) - credit optional",
+    "\"Oculus Audio Pack 01\" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0. Files trimmed, normalized and renamed for GUNMAN. Sourced via the OGG previews in github.com/facebookincubator/meta-open-sound."
+  ],
+  "entries": [
+    {
+      "file": "Transients/Metal/metal_hit_01.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Metal Hit 01",
+      "tags": [
+        "metal",
+        "bright"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_light_000.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_hit_02.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Metal Hit 02",
+      "tags": [
+        "metal",
+        "bright"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_light_003.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_hit_03.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Metal Hit 03",
+      "tags": [
+        "metal",
+        "bright"
+      ],
+      "lengthSec": 0.141,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_medium_001.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_hit_04.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Metal Hit 04",
+      "tags": [
+        "metal",
+        "bright"
+      ],
+      "lengthSec": 0.107,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_medium_004.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_hit_05.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Metal Hit 05",
+      "tags": [
+        "metal",
+        "bright"
+      ],
+      "lengthSec": 0.156,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_tin_medium_000.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_hit_06.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Metal Hit 06",
+      "tags": [
+        "metal",
+        "bright"
+      ],
+      "lengthSec": 0.131,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_tin_medium_002.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_hit_07.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Metal Hit 07",
+      "tags": [
+        "metal",
+        "bright"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plate_light_001.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_hit_08.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Metal Hit 08",
+      "tags": [
+        "metal",
+        "bright"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plate_light_004.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_anvil_01.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Anvil 01",
+      "tags": [
+        "metal",
+        "anvil",
+        "ring"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_HammerAnvil_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_shell_casing_01.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Shell Casing",
+      "tags": [
+        "metal",
+        "casing",
+        "tiny"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "BLLTShel_ShellCasingMetal_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Metal/metal_can_01.wav",
+      "type": "transient",
+      "category": "Metal",
+      "displayName": "Tin Can",
+      "tags": [
+        "metal",
+        "thin"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_CanDrop_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Clicks/click_ui_01.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "UI Click 01",
+      "tags": [
+        "click",
+        "tight"
+      ],
+      "lengthSec": 0.101,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "click_001.wav"
+    },
+    {
+      "file": "Transients/Clicks/click_ui_02.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "UI Click 02",
+      "tags": [
+        "click",
+        "tight"
+      ],
+      "lengthSec": 0.012,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "click_002.wav"
+    },
+    {
+      "file": "Transients/Clicks/click_ui_03.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "UI Click 03",
+      "tags": [
+        "click",
+        "tight"
+      ],
+      "lengthSec": 0.01,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "click_004.wav"
+    },
+    {
+      "file": "Transients/Clicks/click_ui_04.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "UI Click 04",
+      "tags": [
+        "click",
+        "tight"
+      ],
+      "lengthSec": 0.12,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "switch_002.wav"
+    },
+    {
+      "file": "Transients/Clicks/click_ui_05.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "UI Click 05",
+      "tags": [
+        "click",
+        "tight"
+      ],
+      "lengthSec": 0.12,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "switch_005.wav"
+    },
+    {
+      "file": "Transients/Clicks/click_ui_06.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "UI Click 06",
+      "tags": [
+        "click",
+        "tight"
+      ],
+      "lengthSec": 0.012,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "tick_001.wav"
+    },
+    {
+      "file": "Transients/Clicks/click_ui_07.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "UI Click 07",
+      "tags": [
+        "click",
+        "tight"
+      ],
+      "lengthSec": 0.023,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "tick_002.wav"
+    },
+    {
+      "file": "Transients/Clicks/click_ui_08.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "UI Click 08",
+      "tags": [
+        "click",
+        "tight"
+      ],
+      "lengthSec": 0.102,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "toggle_001.wav"
+    },
+    {
+      "file": "Transients/Clicks/click_switch_01.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "Switch Click",
+      "tags": [
+        "click",
+        "mechanical"
+      ],
+      "lengthSec": 0.12,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "MECHSwtch_SwitchSmallOn_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Clicks/click_scifi_01.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "Sci-fi Click",
+      "tags": [
+        "click",
+        "digital"
+      ],
+      "lengthSec": 0.15,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "UIClick_ScifiHightechConfirm_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Clicks/click_synth_01.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "Synth Click 01",
+      "tags": [
+        "click",
+        "synthetic"
+      ],
+      "lengthSec": 0.03,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Clicks/click_synth_02.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "Synth Click 02",
+      "tags": [
+        "click",
+        "synthetic"
+      ],
+      "lengthSec": 0.03,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Clicks/click_synth_03.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "Synth Click 03",
+      "tags": [
+        "click",
+        "synthetic"
+      ],
+      "lengthSec": 0.03,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Clicks/click_synth_04.wav",
+      "type": "transient",
+      "category": "Clicks",
+      "displayName": "Synth Click 04",
+      "tags": [
+        "click",
+        "synthetic"
+      ],
+      "lengthSec": 0.03,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Snaps/snap_punch_01.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Punch Snap 01",
+      "tags": [
+        "snap",
+        "body"
+      ],
+      "lengthSec": 0.2,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_punch_medium_000.ogg"
+    },
+    {
+      "file": "Transients/Snaps/snap_punch_02.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Punch Snap 02",
+      "tags": [
+        "snap",
+        "body"
+      ],
+      "lengthSec": 0.2,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_punch_medium_002.ogg"
+    },
+    {
+      "file": "Transients/Snaps/snap_punch_03.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Punch Snap 03",
+      "tags": [
+        "snap",
+        "body"
+      ],
+      "lengthSec": 0.2,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_punch_heavy_001.ogg"
+    },
+    {
+      "file": "Transients/Snaps/snap_punch_04.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Punch Snap 04",
+      "tags": [
+        "snap",
+        "body"
+      ],
+      "lengthSec": 0.144,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_generic_light_002.ogg"
+    },
+    {
+      "file": "Transients/Snaps/snap_punch_hard_01.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Hard Punch",
+      "tags": [
+        "snap",
+        "heavy"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "FGHTImpt_PunchHardest_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Snaps/snap_kick_01.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Kick Impact",
+      "tags": [
+        "snap",
+        "low"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "FGHTImpt_Kick_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Snaps/snap_synth_01.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Synth Snap 01",
+      "tags": [
+        "snap",
+        "pitch-drop",
+        "synthetic"
+      ],
+      "lengthSec": 0.06,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Snaps/snap_synth_02.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Synth Snap 02",
+      "tags": [
+        "snap",
+        "pitch-drop",
+        "synthetic"
+      ],
+      "lengthSec": 0.06,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Snaps/snap_synth_03.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Synth Snap 03",
+      "tags": [
+        "snap",
+        "pitch-drop",
+        "synthetic"
+      ],
+      "lengthSec": 0.06,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Snaps/snap_synth_04.wav",
+      "type": "transient",
+      "category": "Snaps",
+      "displayName": "Synth Snap 04",
+      "tags": [
+        "snap",
+        "pitch-drop",
+        "synthetic"
+      ],
+      "lengthSec": 0.06,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Cracks/crack_glass_01.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Glass Crack 01",
+      "tags": [
+        "crack",
+        "sharp"
+      ],
+      "lengthSec": 0.179,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_glass_light_000.ogg"
+    },
+    {
+      "file": "Transients/Cracks/crack_glass_02.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Glass Crack 02",
+      "tags": [
+        "crack",
+        "sharp"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_glass_medium_002.ogg"
+    },
+    {
+      "file": "Transients/Cracks/crack_glass_03.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Glass Crack 03",
+      "tags": [
+        "crack",
+        "sharp"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_glass_heavy_001.ogg"
+    },
+    {
+      "file": "Transients/Cracks/crack_rock_01.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Rock Crack 01",
+      "tags": [
+        "crack",
+        "sharp"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_mining_000.ogg"
+    },
+    {
+      "file": "Transients/Cracks/crack_rock_02.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Rock Crack 02",
+      "tags": [
+        "crack",
+        "sharp"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_mining_003.ogg"
+    },
+    {
+      "file": "Transients/Cracks/crack_bone_01.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Bone Crack",
+      "tags": [
+        "crack",
+        "organic"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "GOREBone_BonesBreaking_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Cracks/crack_window_01.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Window Crack",
+      "tags": [
+        "crack",
+        "glass"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "GLASBrk_WindowPaneSmallBreak_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Cracks/crack_synth_01.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Synth Crack 01",
+      "tags": [
+        "crack",
+        "synthetic",
+        "noise"
+      ],
+      "lengthSec": 0.05,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Cracks/crack_synth_02.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Synth Crack 02",
+      "tags": [
+        "crack",
+        "synthetic",
+        "noise"
+      ],
+      "lengthSec": 0.05,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Cracks/crack_synth_03.wav",
+      "type": "transient",
+      "category": "Cracks",
+      "displayName": "Synth Crack 03",
+      "tags": [
+        "crack",
+        "synthetic",
+        "noise"
+      ],
+      "lengthSec": 0.05,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Mechanical/mech_lever_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Lever",
+      "tags": [
+        "mechanical"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "MECHLvr_LeverPull_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Mechanical/mech_lock_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Lock Bolt",
+      "tags": [
+        "mechanical"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "MECHLock_DoorLockKey_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Mechanical/mech_shift_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Gear Shift",
+      "tags": [
+        "mechanical"
+      ],
+      "lengthSec": 0.295,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "VEHMech_CarShiftStick_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Mechanical/mech_hatch_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Metal Hatch",
+      "tags": [
+        "mechanical"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "DOORMetl_HatchClose_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Mechanical/mech_casing_drop_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Casing Drop",
+      "tags": [
+        "mechanical"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "BLLTShel_ShellCasingConcrete_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Mechanical/mech_box_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Electric Box",
+      "tags": [
+        "mechanical"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLHndl_ElectricBoxOpen_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Mechanical/mech_servo_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Servo Tick",
+      "tags": [
+        "mechanical"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "MOTRSrvo_Servo_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Mechanical/mech_toolbag_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Tool Bag",
+      "tags": [
+        "mechanical"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "OBJBag_ToolBagDrop_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Mechanical/mech_ratchet_synth_01.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Synth Ratchet 01",
+      "tags": [
+        "mechanical",
+        "ratchet",
+        "synthetic"
+      ],
+      "lengthSec": 0.12,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Mechanical/mech_ratchet_synth_02.wav",
+      "type": "transient",
+      "category": "Mechanical",
+      "displayName": "Synth Ratchet 02",
+      "tags": [
+        "mechanical",
+        "ratchet",
+        "synthetic"
+      ],
+      "lengthSec": 0.12,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Wood/wood_hit_01.wav",
+      "type": "transient",
+      "category": "Wood",
+      "displayName": "Wood Hit 01",
+      "tags": [
+        "wood",
+        "knock"
+      ],
+      "lengthSec": 0.135,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_wood_light_000.ogg"
+    },
+    {
+      "file": "Transients/Wood/wood_hit_02.wav",
+      "type": "transient",
+      "category": "Wood",
+      "displayName": "Wood Hit 02",
+      "tags": [
+        "wood",
+        "knock"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_wood_light_003.ogg"
+    },
+    {
+      "file": "Transients/Wood/wood_hit_03.wav",
+      "type": "transient",
+      "category": "Wood",
+      "displayName": "Wood Hit 03",
+      "tags": [
+        "wood",
+        "knock"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_wood_medium_001.ogg"
+    },
+    {
+      "file": "Transients/Wood/wood_hit_04.wav",
+      "type": "transient",
+      "category": "Wood",
+      "displayName": "Wood Hit 04",
+      "tags": [
+        "wood",
+        "knock"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_wood_heavy_002.ogg"
+    },
+    {
+      "file": "Transients/Wood/wood_hit_05.wav",
+      "type": "transient",
+      "category": "Wood",
+      "displayName": "Wood Hit 05",
+      "tags": [
+        "wood",
+        "knock"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plank_medium_000.ogg"
+    },
+    {
+      "file": "Transients/Wood/wood_hit_06.wav",
+      "type": "transient",
+      "category": "Wood",
+      "displayName": "Wood Hit 06",
+      "tags": [
+        "wood",
+        "knock"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plank_medium_003.ogg"
+    },
+    {
+      "file": "Transients/Wood/wood_drop_01.wav",
+      "type": "transient",
+      "category": "Wood",
+      "displayName": "Large Wood Drop",
+      "tags": [
+        "wood",
+        "heavy"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "WOODImpt_LargeWoodDrop_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Wood/wood_axe_01.wav",
+      "type": "transient",
+      "category": "Wood",
+      "displayName": "Axe Chop",
+      "tags": [
+        "wood",
+        "chop"
+      ],
+      "lengthSec": 0.3,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "WEAPAxe_WoodCutAxe_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Static/static_crackle_01.wav",
+      "type": "noise",
+      "category": "Static",
+      "displayName": "Static Crackle",
+      "tags": [
+        "static",
+        "crackle",
+        "synthetic"
+      ],
+      "lengthSec": 1.2,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Static/static_radio_01.wav",
+      "type": "noise",
+      "category": "Static",
+      "displayName": "Static Radio",
+      "tags": [
+        "static",
+        "radio",
+        "synthetic"
+      ],
+      "lengthSec": 1.2,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Static/static_vinyl_01.wav",
+      "type": "noise",
+      "category": "Static",
+      "displayName": "Static Vinyl",
+      "tags": [
+        "static",
+        "vinyl",
+        "synthetic"
+      ],
+      "lengthSec": 1.2,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Static/static_digital_01.wav",
+      "type": "noise",
+      "category": "Static",
+      "displayName": "Static Digital",
+      "tags": [
+        "static",
+        "digital",
+        "synthetic"
+      ],
+      "lengthSec": 1.2,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Static/static_data_01.wav",
+      "type": "noise",
+      "category": "Static",
+      "displayName": "Data Chatter",
+      "tags": [
+        "static",
+        "digital"
+      ],
+      "lengthSec": 1.0,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "UIData_ScifiCountup_LOOP_01.ogg"
+    },
+    {
+      "file": "Noise/Static/static_electric_01.wav",
+      "type": "noise",
+      "category": "Static",
+      "displayName": "Electric Buzz",
+      "tags": [
+        "static",
+        "electric"
+      ],
+      "lengthSec": 1.0,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "TRNElec_TrainPassby_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Grit/grit_powertool_01.wav",
+      "type": "noise",
+      "category": "Grit",
+      "displayName": "Power Tool",
+      "tags": [
+        "grit",
+        "motor"
+      ],
+      "lengthSec": 1.0,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "TOOLPowr_PowerTool_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Grit/grit_circularsaw_01.wav",
+      "type": "noise",
+      "category": "Grit",
+      "displayName": "Circular Saw",
+      "tags": [
+        "grit",
+        "saw",
+        "harsh"
+      ],
+      "lengthSec": 1.2,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "TOOLPowr_CircularSaw_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Grit/grit_handsaw_01.wav",
+      "type": "noise",
+      "category": "Grit",
+      "displayName": "Hand Saw",
+      "tags": [
+        "grit",
+        "saw"
+      ],
+      "lengthSec": 1.0,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "TOOLHand_WoodCutSaw_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Grit/grit_hydraulic_01.wav",
+      "type": "noise",
+      "category": "Grit",
+      "displayName": "Hydraulic",
+      "tags": [
+        "grit",
+        "machine"
+      ],
+      "lengthSec": 1.2,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "MACHInd_Hydraulic_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Grit/grit_fizz_synth_01.wav",
+      "type": "noise",
+      "category": "Grit",
+      "displayName": "Fizz Distortion",
+      "tags": [
+        "grit",
+        "distorted",
+        "synthetic"
+      ],
+      "lengthSec": 1.0,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Noise/Grit/grit_bitcrush_synth_01.wav",
+      "type": "noise",
+      "category": "Grit",
+      "displayName": "Bitcrush Noise",
+      "tags": [
+        "grit",
+        "lofi",
+        "synthetic"
+      ],
+      "lengthSec": 1.0,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Noise/Air/air_whoosh_01.wav",
+      "type": "noise",
+      "category": "Air",
+      "displayName": "Whoosh 01",
+      "tags": [
+        "air",
+        "whoosh"
+      ],
+      "lengthSec": 0.6,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "SWSH_Swoosh_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Air/air_whoosh_02.wav",
+      "type": "noise",
+      "category": "Air",
+      "displayName": "Whoosh 02",
+      "tags": [
+        "air",
+        "whoosh"
+      ],
+      "lengthSec": 0.6,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "SWSH_Swoosh_OS_03.ogg"
+    },
+    {
+      "file": "Noise/Air/air_whoosh_03.wav",
+      "type": "noise",
+      "category": "Air",
+      "displayName": "Whoosh 03",
+      "tags": [
+        "air",
+        "whoosh"
+      ],
+      "lengthSec": 0.223,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "WHSH_WhooshMedium_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Air/air_whoosh_04.wav",
+      "type": "noise",
+      "category": "Air",
+      "displayName": "Whoosh 04",
+      "tags": [
+        "air",
+        "whoosh"
+      ],
+      "lengthSec": 0.144,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "WHSH_WhooshSmall_OS_02.ogg"
+    },
+    {
+      "file": "Noise/Air/air_roomtone_01.wav",
+      "type": "noise",
+      "category": "Air",
+      "displayName": "Room Tone",
+      "tags": [
+        "air",
+        "room"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "AMBHome_RoomTone_LOOP_01.ogg"
+    },
+    {
+      "file": "Noise/Air/air_breath_synth_01.wav",
+      "type": "noise",
+      "category": "Air",
+      "displayName": "Breath Air 01",
+      "tags": [
+        "air",
+        "synthetic"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Air/air_breath_synth_02.wav",
+      "type": "noise",
+      "category": "Air",
+      "displayName": "Breath Air 02",
+      "tags": [
+        "air",
+        "synthetic"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Scrape/scrape_metal_01.wav",
+      "type": "noise",
+      "category": "Scrape",
+      "displayName": "Metal Scratch",
+      "tags": [
+        "scrape",
+        "metal"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "METLFric_ScratchCreepy_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Scrape/scrape_metal_02.wav",
+      "type": "noise",
+      "category": "Scrape",
+      "displayName": "Metal Scratch 2",
+      "tags": [
+        "scrape",
+        "metal"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "METLFric_ScratchCreepy_OS_02.ogg"
+    },
+    {
+      "file": "Noise/Scrape/scrape_sword_01.wav",
+      "type": "noise",
+      "category": "Scrape",
+      "displayName": "Sword Scrape",
+      "tags": [
+        "scrape",
+        "metal"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "WEAPSwrd_SwordScrape_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Scrape/scrape_sword_02.wav",
+      "type": "noise",
+      "category": "Scrape",
+      "displayName": "Sword Scrape 2",
+      "tags": [
+        "scrape",
+        "metal"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "WEAPSwrd_SwordScrape_OS_02.ogg"
+    },
+    {
+      "file": "Noise/Scrape/scrape_knife_01.wav",
+      "type": "noise",
+      "category": "Scrape",
+      "displayName": "Knife Scrape",
+      "tags": [
+        "scrape",
+        "metal"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "WEAPKnif_KnifeScrape_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Scrape/scrape_clash_01.wav",
+      "type": "noise",
+      "category": "Scrape",
+      "displayName": "Sword Clash",
+      "tags": [
+        "scrape",
+        "metal"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "WEAPSwrd_SwordClash_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Scrape/scrape_ui_01.wav",
+      "type": "noise",
+      "category": "Scrape",
+      "displayName": "Scratch 01",
+      "tags": [
+        "scrape",
+        "short"
+      ],
+      "lengthSec": 0.161,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "loopable": false,
+      "original": "scratch_001.wav"
+    },
+    {
+      "file": "Noise/Scrape/scrape_ui_02.wav",
+      "type": "noise",
+      "category": "Scrape",
+      "displayName": "Scratch 02",
+      "tags": [
+        "scrape",
+        "short"
+      ],
+      "lengthSec": 0.125,
+      "channels": 1,
+      "source": "Kenney - Interface Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "loopable": false,
+      "original": "scratch_003.wav"
+    },
+    {
+      "file": "Noise/Crunch/crunch_glass_01.wav",
+      "type": "noise",
+      "category": "Crunch",
+      "displayName": "Glass Shatter",
+      "tags": [
+        "crunch",
+        "glass"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "GLASBrk_GlassBottleBreak_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Crunch/crunch_bone_01.wav",
+      "type": "noise",
+      "category": "Crunch",
+      "displayName": "Bone Crunch",
+      "tags": [
+        "crunch",
+        "organic"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "GOREBone_BonesBreaking_OS_02.ogg"
+    },
+    {
+      "file": "Noise/Crunch/crunch_paper_01.wav",
+      "type": "noise",
+      "category": "Crunch",
+      "displayName": "Paper Crunch",
+      "tags": [
+        "crunch",
+        "paper"
+      ],
+      "lengthSec": 0.6,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "PAPRImpt_PaperBallDrop_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Crunch/crunch_leaves_01.wav",
+      "type": "noise",
+      "category": "Crunch",
+      "displayName": "Leaf Crunch",
+      "tags": [
+        "crunch",
+        "foliage"
+      ],
+      "lengthSec": 0.8,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "VEGELeaf_MovementThroughBushes_OS_01.ogg"
+    },
+    {
+      "file": "Noise/Crunch/crunch_granular_synth_01.wav",
+      "type": "noise",
+      "category": "Crunch",
+      "displayName": "Granular Crunch 01",
+      "tags": [
+        "crunch",
+        "granular",
+        "synthetic"
+      ],
+      "lengthSec": 0.9,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Crunch/crunch_granular_synth_02.wav",
+      "type": "noise",
+      "category": "Crunch",
+      "displayName": "Granular Crunch 02",
+      "tags": [
+        "crunch",
+        "granular",
+        "synthetic"
+      ],
+      "lengthSec": 0.9,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Hiss/hiss_white_01.wav",
+      "type": "noise",
+      "category": "Hiss",
+      "displayName": "White Noise",
+      "tags": [
+        "hiss",
+        "synthetic"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Hiss/hiss_pink_01.wav",
+      "type": "noise",
+      "category": "Hiss",
+      "displayName": "Pink Noise",
+      "tags": [
+        "hiss",
+        "synthetic"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Hiss/hiss_brown_01.wav",
+      "type": "noise",
+      "category": "Hiss",
+      "displayName": "Brown Noise",
+      "tags": [
+        "hiss",
+        "synthetic"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Hiss/hiss_steam_01.wav",
+      "type": "noise",
+      "category": "Hiss",
+      "displayName": "Steam Hiss",
+      "tags": [
+        "hiss",
+        "synthetic"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Hiss/hiss_tape_01.wav",
+      "type": "noise",
+      "category": "Hiss",
+      "displayName": "Tape Hiss",
+      "tags": [
+        "hiss",
+        "synthetic"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)",
+      "loopable": false
+    },
+    {
+      "file": "Noise/Hiss/hiss_water_01.wav",
+      "type": "noise",
+      "category": "Hiss",
+      "displayName": "Water Run",
+      "tags": [
+        "hiss",
+        "water"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "WATRPlmb_FaucetWaterRun_LOOP_01.ogg"
+    },
+    {
+      "file": "Noise/Hiss/hiss_hvac_01.wav",
+      "type": "noise",
+      "category": "Hiss",
+      "displayName": "HVAC Air",
+      "tags": [
+        "hiss",
+        "air",
+        "machine"
+      ],
+      "lengthSec": 1.5,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "loopable": false,
+      "original": "MACHHvac_HVAC_LOOP_01.ogg"
+    },
+    {
+      "file": "IR/Metal/ir_bell_hit_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Bell Hit",
+      "tags": [
+        "metal",
+        "sampled"
+      ],
+      "lengthSec": 1.2,
+      "channels": 2,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_bell_heavy_000.ogg"
+    },
+    {
+      "file": "IR/Metal/ir_plate_hit_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Plate Hit",
+      "tags": [
+        "metal",
+        "sampled"
+      ],
+      "lengthSec": 0.494,
+      "channels": 2,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plate_heavy_002.ogg"
+    },
+    {
+      "file": "IR/Metal/ir_metal_heavy_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Heavy Metal",
+      "tags": [
+        "metal",
+        "sampled"
+      ],
+      "lengthSec": 0.356,
+      "channels": 2,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_heavy_001.ogg"
+    },
+    {
+      "file": "IR/Metal/ir_tin_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Tin",
+      "tags": [
+        "metal",
+        "sampled"
+      ],
+      "lengthSec": 0.212,
+      "channels": 2,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_tin_medium_003.ogg"
+    },
+    {
+      "file": "IR/Metal/ir_anvil_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Anvil",
+      "tags": [
+        "metal",
+        "sampled",
+        "ring"
+      ],
+      "lengthSec": 1.2,
+      "channels": 2,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_HammerAnvilAmbient_OS_01.ogg"
+    },
+    {
+      "file": "IR/Metal/ir_steel_pipe_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Steel Pipe",
+      "tags": [
+        "metal",
+        "modal",
+        "synthetic"
+      ],
+      "lengthSec": 0.8,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Metal/ir_sheet_metal_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Sheet Metal",
+      "tags": [
+        "metal",
+        "modal",
+        "synthetic"
+      ],
+      "lengthSec": 1.2,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Metal/ir_church_bell_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Church Bell",
+      "tags": [
+        "metal",
+        "bell",
+        "synthetic"
+      ],
+      "lengthSec": 3.4,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Metal/ir_spring_tank_01.wav",
+      "type": "ir",
+      "category": "Metal",
+      "displayName": "Spring Tank",
+      "tags": [
+        "metal",
+        "spring",
+        "synthetic"
+      ],
+      "lengthSec": 2.0,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Machine/ir_lever_01.wav",
+      "type": "ir",
+      "category": "Machine",
+      "displayName": "Lever Mechanism",
+      "tags": [
+        "machine",
+        "sampled"
+      ],
+      "lengthSec": 0.6,
+      "channels": 2,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "MECHLvr_LeverPull_OS_02.ogg"
+    },
+    {
+      "file": "IR/Machine/ir_hatch_01.wav",
+      "type": "ir",
+      "category": "Machine",
+      "displayName": "Metal Hatch",
+      "tags": [
+        "machine",
+        "sampled"
+      ],
+      "lengthSec": 0.9,
+      "channels": 2,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "DOORMetl_HatchClose_OS_01.ogg"
+    },
+    {
+      "file": "IR/Machine/ir_gun_chamber_01.wav",
+      "type": "ir",
+      "category": "Machine",
+      "displayName": "Gun Chamber",
+      "tags": [
+        "machine",
+        "short",
+        "synthetic"
+      ],
+      "lengthSec": 0.3,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Machine/ir_engine_block_01.wav",
+      "type": "ir",
+      "category": "Machine",
+      "displayName": "Engine Block",
+      "tags": [
+        "machine",
+        "low",
+        "synthetic"
+      ],
+      "lengthSec": 0.7,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Machine/ir_ratchet_01.wav",
+      "type": "ir",
+      "category": "Machine",
+      "displayName": "Ratchet",
+      "tags": [
+        "machine",
+        "rhythmic",
+        "synthetic"
+      ],
+      "lengthSec": 0.4,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Machine/ir_turbine_01.wav",
+      "type": "ir",
+      "category": "Machine",
+      "displayName": "Turbine",
+      "tags": [
+        "machine",
+        "whirl",
+        "synthetic"
+      ],
+      "lengthSec": 1.8,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Organic/ir_wood_heavy_01.wav",
+      "type": "ir",
+      "category": "Organic",
+      "displayName": "Wood Body",
+      "tags": [
+        "organic",
+        "wood",
+        "sampled"
+      ],
+      "lengthSec": 0.31,
+      "channels": 2,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_wood_heavy_000.ogg"
+    },
+    {
+      "file": "IR/Organic/ir_plank_01.wav",
+      "type": "ir",
+      "category": "Organic",
+      "displayName": "Plank",
+      "tags": [
+        "organic",
+        "wood",
+        "sampled"
+      ],
+      "lengthSec": 0.488,
+      "channels": 2,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plank_medium_002.ogg"
+    },
+    {
+      "file": "IR/Organic/ir_clay_pot_01.wav",
+      "type": "ir",
+      "category": "Organic",
+      "displayName": "Clay Pot",
+      "tags": [
+        "organic",
+        "ceramic",
+        "sampled"
+      ],
+      "lengthSec": 0.795,
+      "channels": 2,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "CERMImpt_CeramicSmallImpact_OS_01.ogg"
+    },
+    {
+      "file": "IR/Organic/ir_soft_body_01.wav",
+      "type": "ir",
+      "category": "Organic",
+      "displayName": "Soft Body",
+      "tags": [
+        "organic",
+        "thud",
+        "sampled"
+      ],
+      "lengthSec": 0.569,
+      "channels": 2,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_soft_heavy_001.ogg"
+    },
+    {
+      "file": "IR/Organic/ir_chest_cavity_01.wav",
+      "type": "ir",
+      "category": "Organic",
+      "displayName": "Chest Cavity",
+      "tags": [
+        "organic",
+        "formant",
+        "synthetic"
+      ],
+      "lengthSec": 0.4,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Organic/ir_throat_tube_01.wav",
+      "type": "ir",
+      "category": "Organic",
+      "displayName": "Throat Tube",
+      "tags": [
+        "organic",
+        "vowel",
+        "synthetic"
+      ],
+      "lengthSec": 0.3,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Organic/ir_hollow_log_01.wav",
+      "type": "ir",
+      "category": "Organic",
+      "displayName": "Hollow Log",
+      "tags": [
+        "organic",
+        "wood",
+        "synthetic"
+      ],
+      "lengthSec": 0.6,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Spaces/ir_crypt_01.wav",
+      "type": "ir",
+      "category": "Spaces",
+      "displayName": "Crypt",
+      "tags": [
+        "space",
+        "algorithmic",
+        "synthetic"
+      ],
+      "lengthSec": 2.6,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Spaces/ir_cathedral_01.wav",
+      "type": "ir",
+      "category": "Spaces",
+      "displayName": "Cathedral",
+      "tags": [
+        "space",
+        "algorithmic",
+        "synthetic"
+      ],
+      "lengthSec": 5.8,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Spaces/ir_concrete_tunnel_01.wav",
+      "type": "ir",
+      "category": "Spaces",
+      "displayName": "Concrete Tunnel",
+      "tags": [
+        "space",
+        "algorithmic",
+        "synthetic"
+      ],
+      "lengthSec": 1.9,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Spaces/ir_stairwell_01.wav",
+      "type": "ir",
+      "category": "Spaces",
+      "displayName": "Stairwell",
+      "tags": [
+        "space",
+        "algorithmic",
+        "synthetic"
+      ],
+      "lengthSec": 1.5,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Spaces/ir_water_tank_01.wav",
+      "type": "ir",
+      "category": "Spaces",
+      "displayName": "Water Tank",
+      "tags": [
+        "space",
+        "algorithmic",
+        "synthetic"
+      ],
+      "lengthSec": 3.1,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Spaces/ir_car_interior_01.wav",
+      "type": "ir",
+      "category": "Spaces",
+      "displayName": "Car Interior",
+      "tags": [
+        "space",
+        "algorithmic",
+        "synthetic"
+      ],
+      "lengthSec": 0.25,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Spaces/ir_small_room_01.wav",
+      "type": "ir",
+      "category": "Spaces",
+      "displayName": "Small Room",
+      "tags": [
+        "space",
+        "algorithmic",
+        "synthetic"
+      ],
+      "lengthSec": 0.5,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Spaces/ir_bunker_01.wav",
+      "type": "ir",
+      "category": "Spaces",
+      "displayName": "Bunker",
+      "tags": [
+        "space",
+        "algorithmic",
+        "synthetic"
+      ],
+      "lengthSec": 1.2,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Synthetic/ir_noise_burst_01.wav",
+      "type": "ir",
+      "category": "Synthetic",
+      "displayName": "Noise Burst",
+      "tags": [
+        "synthetic",
+        "short"
+      ],
+      "lengthSec": 0.03,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Synthetic/ir_comb_cluster_01.wav",
+      "type": "ir",
+      "category": "Synthetic",
+      "displayName": "Comb Cluster",
+      "tags": [
+        "synthetic",
+        "tonal",
+        "comb"
+      ],
+      "lengthSec": 0.8,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Synthetic/ir_fm_ping_01.wav",
+      "type": "ir",
+      "category": "Synthetic",
+      "displayName": "FM Ping",
+      "tags": [
+        "synthetic",
+        "tonal",
+        "fm"
+      ],
+      "lengthSec": 0.5,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Synthetic/ir_granular_cloud_01.wav",
+      "type": "ir",
+      "category": "Synthetic",
+      "displayName": "Granular Cloud",
+      "tags": [
+        "synthetic",
+        "granular"
+      ],
+      "lengthSec": 1.7,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Synthetic/ir_reverse_swell_01.wav",
+      "type": "ir",
+      "category": "Synthetic",
+      "displayName": "Reverse Swell",
+      "tags": [
+        "synthetic",
+        "reverse"
+      ],
+      "lengthSec": 1.2,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "IR/Synthetic/ir_bitcrush_01.wav",
+      "type": "ir",
+      "category": "Synthetic",
+      "displayName": "Bitcrush IR",
+      "tags": [
+        "synthetic",
+        "lofi"
+      ],
+      "lengthSec": 0.4,
+      "channels": 2,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Anvil/anvil_forge_01.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Forge Anvil 01",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.456,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_HammerAnvilAmbient_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_forge_02.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Forge Anvil 02",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.455,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_HammerAnvilAmbient_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_forge_03.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Forge Anvil 03",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.452,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_HammerAnvilAmbient_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_forge_04.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Forge Anvil 04",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.443,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_HammerAnvilAmbient_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_forge_05.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Forge Anvil 05",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.447,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_HammerAnvilAmbient_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_forge_06.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Forge Anvil 06",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.442,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_HammerAnvilAmbient_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_pipe_hit_01.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Pipe Clang 01",
+      "tags": [
+        "anvil",
+        "clang"
+      ],
+      "lengthSec": 0.23,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_MetalHitSurface_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_pipe_hit_02.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Pipe Clang 02",
+      "tags": [
+        "anvil",
+        "clang"
+      ],
+      "lengthSec": 0.23,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_MetalHitSurface_OS_02.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_pipe_hit_03.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Pipe Clang 03",
+      "tags": [
+        "anvil",
+        "clang"
+      ],
+      "lengthSec": 0.23,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_MetalHitSurface_OS_03.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_pipe_hit_04.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Pipe Clang 04",
+      "tags": [
+        "anvil",
+        "clang"
+      ],
+      "lengthSec": 0.23,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_MetalHitSurface_OS_04.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_pipe_hit_05.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Pipe Clang 05",
+      "tags": [
+        "anvil",
+        "clang"
+      ],
+      "lengthSec": 0.23,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_MetalHitSurface_OS_05.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_bucket_01.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Bucket Clang",
+      "tags": [
+        "anvil",
+        "hollow"
+      ],
+      "lengthSec": 0.25,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "METLImpt_BucketDrop_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_ui_metal_01.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Metal Strike 01",
+      "tags": [
+        "anvil",
+        "short"
+      ],
+      "lengthSec": 0.143,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "UIClick_MetalConfirm_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_ui_metal_02.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Metal Strike 02",
+      "tags": [
+        "anvil",
+        "short"
+      ],
+      "lengthSec": 0.141,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "UIClick_MetalOpen_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_ui_metal_03.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Metal Strike 03",
+      "tags": [
+        "anvil",
+        "short"
+      ],
+      "lengthSec": 0.146,
+      "channels": 1,
+      "source": "Oculus Audio Pack 01 (Meta open-sound repo)",
+      "author": "Oculus VR, LLC",
+      "license": "CC BY 4.0",
+      "original": "UIClick_MetalClose_OS_01.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_bell_01.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Bell Clang 01",
+      "tags": [
+        "anvil",
+        "ring",
+        "bell"
+      ],
+      "lengthSec": 0.6,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_bell_heavy_001.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_bell_02.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Bell Clang 02",
+      "tags": [
+        "anvil",
+        "ring",
+        "bell"
+      ],
+      "lengthSec": 0.6,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_bell_heavy_002.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_bell_03.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Bell Clang 03",
+      "tags": [
+        "anvil",
+        "ring",
+        "bell"
+      ],
+      "lengthSec": 0.6,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_bell_heavy_003.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_bell_04.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Bell Clang 04",
+      "tags": [
+        "anvil",
+        "ring",
+        "bell"
+      ],
+      "lengthSec": 0.299,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_bell_heavy_004.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_plate_01.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Plate Clang 01",
+      "tags": [
+        "anvil",
+        "ring",
+        "plate"
+      ],
+      "lengthSec": 0.489,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plate_heavy_000.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_plate_02.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Plate Clang 02",
+      "tags": [
+        "anvil",
+        "ring",
+        "plate"
+      ],
+      "lengthSec": 0.349,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plate_heavy_001.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_plate_03.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Plate Clang 03",
+      "tags": [
+        "anvil",
+        "ring",
+        "plate"
+      ],
+      "lengthSec": 0.344,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plate_heavy_003.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_plate_04.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Plate Clang 04",
+      "tags": [
+        "anvil",
+        "ring",
+        "plate"
+      ],
+      "lengthSec": 0.558,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_plate_heavy_004.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_heavy_01.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Heavy Clang 01",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.165,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_heavy_000.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_heavy_02.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Heavy Clang 02",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.114,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_heavy_002.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_heavy_03.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Heavy Clang 03",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.204,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_heavy_003.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_heavy_04.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Heavy Clang 04",
+      "tags": [
+        "anvil",
+        "ring",
+        "heavy"
+      ],
+      "lengthSec": 0.131,
+      "channels": 1,
+      "source": "Kenney - Impact Sounds (kenney.nl)",
+      "author": "Kenney",
+      "license": "CC0 1.0",
+      "original": "impact_metal_heavy_004.ogg"
+    },
+    {
+      "file": "Transients/Anvil/anvil_synth_01.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Synth Anvil 01",
+      "tags": [
+        "anvil",
+        "ring",
+        "synthetic"
+      ],
+      "lengthSec": 0.65,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Anvil/anvil_synth_02.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Synth Anvil 02",
+      "tags": [
+        "anvil",
+        "ring",
+        "synthetic"
+      ],
+      "lengthSec": 0.9,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Anvil/anvil_synth_03.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Synth Anvil 03",
+      "tags": [
+        "anvil",
+        "ring",
+        "synthetic"
+      ],
+      "lengthSec": 0.585,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Anvil/anvil_synth_04.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Synth Anvil 04",
+      "tags": [
+        "anvil",
+        "ring",
+        "synthetic"
+      ],
+      "lengthSec": 0.9,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Anvil/anvil_synth_05.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Synth Anvil 05",
+      "tags": [
+        "anvil",
+        "ring",
+        "synthetic"
+      ],
+      "lengthSec": 0.455,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Anvil/anvil_synth_06.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Synth Anvil 06",
+      "tags": [
+        "anvil",
+        "ring",
+        "synthetic"
+      ],
+      "lengthSec": 0.9,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Anvil/anvil_synth_07.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Synth Anvil 07",
+      "tags": [
+        "anvil",
+        "ring",
+        "synthetic"
+      ],
+      "lengthSec": 0.65,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    },
+    {
+      "file": "Transients/Anvil/anvil_synth_08.wav",
+      "type": "transient",
+      "category": "Anvil",
+      "displayName": "Synth Anvil 08",
+      "tags": [
+        "anvil",
+        "ring",
+        "synthetic"
+      ],
+      "lengthSec": 0.9,
+      "channels": 1,
+      "source": "GUNMAN synthesis (generated)",
+      "author": "GUNMAN",
+      "license": "proprietary - GUNMAN (own work)"
+    }
+  ]
+}

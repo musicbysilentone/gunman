@@ -1,0 +1,25 @@
+GUNMAN 1.0 – installation
+=========================
+
+WINDOWS
+  1. Unzip the archive.
+  2. Double-click  Install-GUNMAN.bat  and allow administrator rights.
+     - GUNMAN.vst3  ->  C:\Program Files\Common Files\VST3\
+     - Library      ->  C:\Users\Public\Documents\GUNMAN\Library\
+  3. Rescan plugins in your DAW, load GUNMAN as an instrument.
+
+MACOS (Apple Silicon + Intel)
+  1. Unzip the archive.
+  2. Right-click  install_mac.command  > Open  (first time macOS asks to confirm).
+     - GUNMAN.vst3  ->  ~/Library/Audio/Plug-Ins/VST3/
+     - Library      ->  /Users/Shared/GUNMAN/Library/
+  3. Rescan plugins in your DAW, load GUNMAN as an instrument.
+  The plugin is ad-hoc signed (not notarized). The installer removes the
+  download quarantine; if macOS still blocks it, run in Terminal:
+      xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/GUNMAN.vst3
+
+MANUAL INSTALL
+  Copy GUNMAN.vst3 to your VST3 folder and the Library folder anywhere,
+  then in GUNMAN click LIBRARY and choose that folder (remembered for all projects).
+
+Credits for the factory samples: see CREDITS.md (CC BY 4.0 attribution required).

@@ -1,0 +1,99 @@
+name: Build GUNMAN
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-linux:
+    name: Render test (Linux)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxext-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGUNMAN_BUILD_PLUGIN=OFF
+      - name: Build render test
+        run: cmake --build build --target GunmanRenderTest
+      - name: Render guns with the factory library
+        run: ./build/GunmanRenderTest_artefacts/Release/GunmanRenderTest Library render-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-test-wavs
+          path: render-out
+          retention-days: 7
+
+  build:
+    name: VST3 (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-2022
+            configure: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DGUNMAN_BUILD_TESTS=OFF
+            zip: GUNMAN-Windows-x64
+          - name: macOS
+            os: macos-14
+            configure: cmake -S . -B build -G Xcode -DGUNMAN_BUILD_TESTS=OFF "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
+            zip: GUNMAN-macOS-Universal
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: ${{ matrix.configure }}
+      - name: Build
+        run: cmake --build build --config Release --target GUNMAN_VST3 --parallel 4
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $out = "dist/GUNMAN"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item -Recurse "build/GUNMAN_artefacts/Release/VST3/GUNMAN.vst3" $out
+          Copy-Item -Recurse Library "$out/Library"
+          Copy-Item scripts/install_windows.ps1, scripts/Install-GUNMAN.bat, scripts/INSTALL.txt $out
+          Copy-Item Library/CREDITS.md "$out/CREDITS.md"
+          Compress-Archive -Path "$out/*" -DestinationPath "dist/${{ matrix.zip }}.zip"
+
+      - name: Sign ad-hoc + package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          out=dist/GUNMAN
+          mkdir -p "$out"
+          cp -R build/GUNMAN_artefacts/Release/VST3/GUNMAN.vst3 "$out/"
+          codesign --force --deep --sign - "$out/GUNMAN.vst3"
+          lipo -info "$out/GUNMAN.vst3/Contents/MacOS/GUNMAN"
+          cp -R Library "$out/Library"
+          cp scripts/install_mac.command scripts/INSTALL.txt Library/CREDITS.md "$out/"
+          chmod +x "$out/install_mac.command"
+          (cd dist && ditto -c -k --keepParent GUNMAN "${{ matrix.zip }}.zip")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.zip }}
+          path: dist/${{ matrix.zip }}.zip
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [ build, test-linux ]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/GUNMAN-Windows-x64/GUNMAN-Windows-x64.zip
+            artifacts/GUNMAN-macOS-Universal/GUNMAN-macOS-Universal.zip
