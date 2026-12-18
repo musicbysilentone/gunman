@@ -6,8 +6,9 @@
 namespace ui
 {
 // ---- palette
-const juce::Colour bg { 0xff0b0708 }, panel { 0xff120a0c }, inset { 0xff0d0708 }, line { 0xff3a1418 }, line2 { 0xff4a1a1f },
-                   ink { 0xffeadcd6 }, dim { 0xffb3a09a }, red { 0xffd4111e }, hot { 0xffff4a52 }, ledOff { 0xff2e1416 };
+// muted palette: clearly separated surfaces, desaturated reds, high-contrast text
+const juce::Colour bg { 0xff0e0c0d }, panel { 0xff1b1618 }, inset { 0xff121011 }, line { 0xff3e3133 }, line2 { 0xff57464a },
+                   ink { 0xfff4ece8 }, dim { 0xffc9bbb6 }, red { 0xffa8353c }, hot { 0xffd0646a }, ledOff { 0xff3a2c2f };
 
 struct Fonts
 {
@@ -20,8 +21,8 @@ struct Fonts
     }
     static Fonts& get() { static Fonts f; return f; }
     static juce::Font g (float h) { return juce::Font (juce::FontOptions (get().gothic).withHeight (h)); }
-    static juce::Font s (float h, bool bold = false) { auto f = juce::Font (juce::FontOptions (get().serif).withHeight (h)); return bold ? f.boldened() : f; }
-    static juce::Font m (float h) { return juce::Font (juce::FontOptions (get().mono).withHeight (h)); }
+    static juce::Font s (float h, bool = true) { return juce::Font (juce::FontOptions (get().serif).withHeight (h + 0.5f)).boldened(); }
+    static juce::Font m (float h) { return juce::Font (juce::FontOptions (get().mono).withHeight (h + 0.5f)).boldened(); }
 };
 
 class LAF : public juce::LookAndFeel_V4
@@ -29,7 +30,7 @@ class LAF : public juce::LookAndFeel_V4
 public:
     LAF()
     {
-        setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff0b0607));
+        setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff100d0e));
         setColour (juce::ComboBox::outlineColourId, line2);
         setColour (juce::ComboBox::textColourId, ink);
         setColour (juce::ComboBox::arrowColourId, dim);
@@ -38,8 +39,8 @@ public:
         setColour (juce::PopupMenu::highlightedBackgroundColourId, juce::Colour (0xff3a0d12));
         setColour (juce::PopupMenu::highlightedTextColourId, juce::Colours::white);
         setColour (juce::PopupMenu::headerTextColourId, hot);
-        setColour (juce::TextButton::buttonColourId, juce::Colour (0xff1a0d10));
-        setColour (juce::TextButton::buttonOnColourId, juce::Colour (0xff3a0d12));
+        setColour (juce::TextButton::buttonColourId, juce::Colour (0xff211b1d));
+        setColour (juce::TextButton::buttonOnColourId, juce::Colour (0xff4a2327));
         setColour (juce::TextButton::textColourOffId, juce::Colour (0xffc9b8b2));
         setColour (juce::TextButton::textColourOnId, juce::Colours::white);
     }
@@ -51,7 +52,7 @@ public:
     {
         auto r = b.getLocalBounds().toFloat().reduced (0.5f);
         const bool on = b.getToggleState();
-        g.setColour (on ? juce::Colour (0xff3a0d12) : findColour (juce::TextButton::buttonColourId));
+        g.setColour (on ? juce::Colour (0xff4a2327) : findColour (juce::TextButton::buttonColourId));
         g.fillRect (r);
         g.setColour (on ? hot : (over || down ? hot.withAlpha (0.6f) : line2));
         g.drawRect (r, 1.0f);
@@ -61,11 +62,11 @@ public:
         const float sz = (float) juce::jmin (w, h), cx = x + w * 0.5f, cy = y + h * 0.5f, rad = sz * 0.5f - 3;
         const auto col = s.findColour (juce::Slider::rotarySliderFillColourId);
         juce::Path track; track.addCentredArc (cx, cy, rad, rad, 0, a0, a1, true);
-        g.setColour (juce::Colour (0xff2a1215)); g.strokePath (track, juce::PathStrokeType (3.0f));
+        g.setColour (juce::Colour (0xff342a2c)); g.strokePath (track, juce::PathStrokeType (3.5f));
         juce::Path val; val.addCentredArc (cx, cy, rad, rad, 0, a0, a0 + pos * (a1 - a0), true);
-        g.setColour (col); g.strokePath (val, juce::PathStrokeType (3.0f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+        g.setColour (col); g.strokePath (val, juce::PathStrokeType (3.5f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
         const float ir = rad * 0.7f;
-        g.setColour (juce::Colour (0xff1c0f11)); g.fillEllipse (cx - ir, cy - ir, ir * 2, ir * 2);
+        g.setColour (juce::Colour (0xff272022)); g.fillEllipse (cx - ir, cy - ir, ir * 2, ir * 2);
         g.setColour (line2); g.drawEllipse (cx - ir, cy - ir, ir * 2, ir * 2, 1.0f);
         const float ang = a0 + pos * (a1 - a0);
         juce::Path ptr; ptr.addRoundedRectangle (-1.0f, -ir + 1, 2.0f, ir * 0.55f, 1.0f);
@@ -98,7 +99,7 @@ public:
     void paint (juce::Graphics& g) override
     {
         auto r = getLocalBounds().removeFromBottom (26);
-        g.setColour (dim); g.setFont (Fonts::s (9.5f)); g.drawText (shortLabel(), r.removeFromTop (12), juce::Justification::centred);
+        g.setColour (dim); g.setFont (Fonts::s (9.5f)); g.drawText (shortLabel(), r.removeFromTop (12), juce::Justification::centred, true);
         g.setColour (ink); g.setFont (Fonts::m (10.5f)); g.drawText (param->getCurrentValueAsText(), r, juce::Justification::centred);
     }
 private:
@@ -121,11 +122,11 @@ public:
     void paintButton (juce::Graphics& g, bool over, bool) override
     {
         auto r = getLocalBounds().toFloat().reduced (0.5f);
-        g.setColour (juce::Colour (0xff140a0c)); g.fillRect (r);
+        g.setColour (juce::Colour (0xff211b1d)); g.fillRect (r);
         g.setColour (over ? hot.withAlpha (0.6f) : line2); g.drawRect (r);
-        auto c = r.withSizeKeepingCentre (9, 9);
-        if (getToggleState()) { g.setColour (juce::Colour (0xffff2a35).withAlpha (0.35f)); g.fillEllipse (c.expanded (3)); }
-        g.setColour (getToggleState() ? juce::Colour (0xffff2a35) : ledOff); g.fillEllipse (c);
+        auto c = r.withSizeKeepingCentre (10, 10);
+        if (getToggleState()) { g.setColour (hot.withAlpha (0.3f)); g.fillEllipse (c.expanded (3)); }
+        g.setColour (getToggleState() ? hot : ledOff); g.fillEllipse (c);
     }
 private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> att;
@@ -206,14 +207,14 @@ public:
         updating = true;
         box.clear (juce::dontSendNotification);
         items.clear();
-        juce::StringArray types; if (type.isEmpty()) types = { "noise", "transient", "ir" }; else types.add (type);
+        juce::StringArray types; types.add (type);
         int id = 1;
         for (auto& t : types)
         {
             juce::String lastCat;
             for (auto& e : proc.library.list (t))
             {
-                const auto heading = (type.isEmpty() ? (t == "ir" ? "IR / " : t == "noise" ? "Noise / " : "Transients / ") : "") + e.category;
+                const auto heading = e.category;
                 if (heading != lastCat) { box.addSectionHeading (heading); lastCat = heading; }
                 box.addItem (e.name, id++); items.push_back (e);
             }
@@ -225,6 +226,12 @@ public:
     void refresh()
     {
         updating = true;
+        if (key == "inLib" && proc.hasUserInput())
+        {
+            box.setSelectedId (0, juce::dontSendNotification);
+            box.setText (proc.getInputName(), juce::dontSendNotification);
+            updating = false; return;
+        }
         const auto cur = proc.getString (key);
         int sel = 0;
         for (int i = 0; i < (int) items.size(); ++i) if (items[(size_t) i].rel == cur) { sel = i + 1; break; }
@@ -255,7 +262,7 @@ public:
     void paint (juce::Graphics& g) override
     {
         auto r = getLocalBounds().toFloat();
-        g.setColour (juce::Colour (0xff0b0607)); g.fillRect (r); g.setColour (line); g.drawRect (r);
+        g.setColour (juce::Colour (0xff100d0e)); g.fillRect (r); g.setColour (line); g.drawRect (r);
         if (peaks.empty()) { g.setColour (dim); g.setFont (Fonts::m (11)); g.drawText (emptyText, r, juce::Justification::centred); return; }
         g.setColour (col);
         const float w = (r.getWidth() - 8) / (float) peaks.size(), mid = r.getCentreY(), hh = r.getHeight() * 0.45f;
@@ -274,7 +281,7 @@ public:
     void paint (juce::Graphics& g) override
     {
         auto r = getLocalBounds().toFloat().reduced (0.5f);
-        g.setColour (juce::Colour (0xff0d0708)); g.fillRect (r);
+        g.setColour (juce::Colour (0xff211b1d)); g.fillRect (r);
         g.setColour (isMouseOver() ? hot : line2); g.drawRect (r);
         g.setColour (ink); g.setFont (Fonts::m (10.5f));
         g.drawText (juce::String::fromUTF8 ("DRAG \xe2\x87\xa2 DAW"), r, juce::Justification::centred);
@@ -305,7 +312,7 @@ public:
     void resized() override;
     void paint (juce::Graphics& g) override { g.fillAll (ui::bg); }
     void setScale (float s);
-    static constexpr int baseW = 1240, baseH = 1150;
+    static constexpr int baseW = 1240, baseH = 1290;
 private:
     ui::LAF laf;
     std::unique_ptr<GunmanContent> content;

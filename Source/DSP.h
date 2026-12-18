@@ -285,4 +285,35 @@ inline float chop (double t, double rate)
     return ph < per * 0.55 ? 1.0f : 0.0f;
 }
 
+//==============================================================================
+// Serum-style phaser: chain of 1st-order allpasses swept by an LFO, with feedback; out = dry/2 + wet/2 at full mix.
+inline void phaser (Stereo& s, double rate, int poles, float depth, float depth2, double freq, float feedback, float phaseDeg, float mix)
+{
+    if (mix <= 0.0f) return;
+    for (int ch = 0; ch < 2; ++ch)
+    {
+        Mono& m = ch == 0 ? s.l : s.r;
+        std::vector<double> z ((size_t) poles, 0.0);
+        double fbSample = 0;
+        const double ph0 = ch == 0 ? 0.0 : phaseDeg / 360.0;
+        for (size_t i = 0; i < m.size(); ++i)
+        {
+            const double t = (double) i / kEngineRate;
+            const double lfo = std::sin (juce::MathConstants<double>::twoPi * (rate * t + ph0));
+            const double fc = juce::jlimit (20.0, 20000.0, freq * std::pow (2.0, depth * 5.0 * lfo));
+            double y = (double) m[i] + fbSample * feedback;
+            for (int k = 0; k < poles; ++k)
+            {
+                const double fk = std::min (20000.0, fc * (1.0 + depth2 * 3.0 * k)); // DEPTH 2 spreads the notches
+                const double tn = std::tan (juce::MathConstants<double>::pi * fk / kEngineRate), a = (tn - 1) / (tn + 1);
+                const double out = a * y + z[(size_t) k];
+                z[(size_t) k] = y - a * out;
+                y = out;
+            }
+            fbSample = y;
+            m[i] = (float) (m[i] * (1.0 - 0.5 * mix) + y * 0.5 * mix);
+        }
+    }
+}
+
 } // namespace gun

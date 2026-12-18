@@ -1,6 +1,19 @@
-# GUNMAN 1.0 – dokumentace
+# GUNMAN 1.1 – dokumentace
 
 GUNMAN je VST3 nástroj (Windows, macOS) pro tvorbu tearout dubstep „gun“ basů. Vezme libovolný zvuk (oběť), roztrhá ho na čtyři vrstvy, prožene řetězcem efektů a výsledek zahraje na MIDI notu – přeladěný na danou notu. Hotový zvuk exportuje jako WAV nebo ho přetáhneš rovnou do DAW.
+
+### Novinky ve verzi 1.1
+- **Presety:** 9 továrních (Hollow Point, Anvil Cannon, Marimba Mauler, Timpani Thunder, Glock Laser, Log Drum Riot, Scrap Yard, Talking Shell, Clean Sub Gun), ◀ ▶ a **SAVE** vlastních presetů.
+- **Body knihovna:** 110 tonálních perkusí (marimba, xylofon, zvonkohra, tympány, log drums, hand drums, kov) – výchozí oběť je Marimba 05, ne šum.
+- **Sub** hraje stále stejně (bez decay) a prochází vlastní **tube saturací a kompresorem**; v **MASH** se pak drtí společně s gunem.
+- **The Barrel (master):** MASH + **phaser** (výchozí nastavení podle Serum: 4 póly, rate 0,2 Hz, depth 10 %, depth 2 10 %, freq 80 Hz, feedback 10 %, phase 180°, mix 100 %).
+- **Convolvery** pracují jen od **210 Hz** výš a mají výraznější mix; IR se přepíná šipkami ◀ ▶.
+- **Fade in / fade out samplu** (The Victim), všechny fady **lineární**.
+- Krotší výchozí distorze (TANH místo FOLD, Distortion B vypnutá), comb na základní notě (stabilnější výška tónu).
+- **Bez ocasů:** sub a gun končí přesně na LENGTH, reverb je nad 210 Hz a utlumí se do 0,3 s.
+- Změna samplu se projeví hned – rozpracovaný render se zahodí, nikdy se nepřehraje stará verze.
+- Šipky u vlastního samplu procházejí soubory ve stejné složce na disku.
+- Tlumenější barvy, tučnější písmo; **automatická kontrola aktualizací**.
 
 ---
 
@@ -58,6 +71,10 @@ Sample, ze kterého vzniká **Body**. Načti tlačítkem **LOAD / DROP ANY SOUND
 | START | 0–400 ms | odkud se sample začne číst |
 | TUNE | ±24 st | ladění samplu |
 | GAIN | ±12 dB | hlasitost samplu před zpracováním |
+| FADE IN | 0–500 ms | lineární náběh samplu |
+| FADE OUT | 0–1000 ms | lineární doznění, končí na konci samplu nebo gunu |
+
+Seznam ◀ ▶ nabízí složku **Body** (tonální perkuse). Pokud nahraješ vlastní soubor, šipky skáčou mezi soubory ve stejné složce na disku.
 
 ### Anatomy of the Gun (4 vrstvy)
 Každá vrstva má **M** (mute) a **S** (solo).
@@ -71,8 +88,8 @@ Každá vrstva má **M** (mute) a **S** (solo).
 **III BODY** – tvůj sample, přeladěný na notu.
 | LEVEL | DRIVE (0–48 dB) | FOLD (tanh ↔ sine-fold) | WIDTH (stereo šířka) |
 
-**IV SUB** – čistý sinus na frekvenci noty.
-| LEVEL | PUNCH (pitch úder 0–24 st) | DECAY (40–1500 ms) | X-OVER (40–300 Hz; Body pod touto frekvencí se ořízne) |
+**IV SUB** – sinus na frekvenci noty, hraje stále stejně po celou délku → TUBE saturace → kompresor.
+| LEVEL | PUNCH (pitch úder 0–24 st) | TUBE (0–36 dB) | COMP (síla komprese) | X-OVER (40–300 Hz; Body pod touto frekvencí se ořízne) |
 
 ### The Weapon (výstup)
 | Knob | Funkce |
@@ -98,10 +115,10 @@ Každá vrstva má **M** (mute) a **S** (solo).
 | # | Modul | Parametry |
 |---|---|---|
 | 01 | PITCH ENV | AMOUNT (0–48 st), TIME – rychlý pád výšky Body („pew“) |
-| 02 | COMB | FEEDBACK, MIX, TUNE (−12 až +24 st nad notou) – dává tónovost |
+| 02 | COMB | FEEDBACK, MIX, TUNE (−12 až +24 st; výchozí 0 = na notě) – dává tónovost |
 | 03 | DISTORTION A | režim, DRIVE (0–48 dB), ASYM, TONE (lowpass), MIX |
 | 04 | DISTORTION B | dtto – druhá stage za A |
-| 05 | CONVOLVER | IR, MIX, KEY-TRACK |
+| 05 | CONVOLVER | IR (◀ ▶), MIX, KEY-TRACK – zpracovává jen pásmo nad 210 Hz |
 | 06 | OTT | DEPTH, TIME (rychlost reakce), UPWARD, DOWNWARD – 3 pásma 120 Hz / 2,5 kHz |
 | 07 | FORMANT | samohlásky UH>I, A>O, I>U, O>A, U>A; MIX, SWEEP |
 | 08 | RING MOD | FREQ, MIX |
@@ -110,6 +127,18 @@ Každá vrstva má **M** (mute) a **S** (solo).
 | 11 | CLIPPER | DRIVE – tvrdý ořez |
 
 **Režimy distorze:** TANH (měkký), HARD CLIP, FOLD (wavefolder), SINE FOLD, RECTIFY (přidá oktávu), TUBE (asymetrický), CRUSH (bitcrush).
+
+### The Barrel (master)
+| Prvek | Funkce |
+|---|---|
+| MASH | sub + gun společně přes tube saturaci a OTT – „crunchy“ textura (0 = vypnuto) |
+| PHASER | RATE (0,01–20 Hz), POLES (2/4/6/8/12), DEPTH, DEPTH 2 (rozestup zářezů), FREQ (20 Hz–18 kHz), FEEDBACK, PHASE (posun LFO pravého kanálu), MIX |
+
+### Presety
+Hlavička: ◀ seznam ▶ a **SAVE**. Uživatelské presety (`.gunman`) se ukládají do `Library/Presets/User/` a objeví se v seznamu pod Factory. Preset obsahuje všechny knoby i výběr samplů; vlastní soubory jsou uložené cestou na disku.
+
+### Aktualizace
+Při otevření okna GUNMAN jednou za spuštění DAW zkontroluje GitHub Releases. Je-li novější verze, objeví se v hlavičce tlačítko **UPDATE** → Download stáhne zip pro tvůj systém do složky Stažené soubory a ukáže ho; zavři DAW a spusť v něm instalátor. (Plugin se nemůže přepsat sám, když je načtený v DAW.)
 
 ### The Trigger
 MONO / POLY, oktáva klaviatury (− / +). Klávesy počítače A W S E D F T G Y H U J K hrají, když má plugin fokus.
@@ -120,6 +149,7 @@ MONO / POLY, oktáva klaviatury (− / +). Klávesy počítače A W S E D F T G 
 
 ```
 Library/
+  Body/        Glockenspiel, Hand Drums, Log Drums, Marimba, Metal, Timpani, Xylophone
   Transients/  Anvil, Clicks, Cracks, Mechanical, Metal, Snaps, Wood
   Noise/       Air, Crunch, Grit, Hiss, Scrape, Static
   IR/          Machine, Metal, Organic, Spaces, Synthetic
@@ -127,9 +157,9 @@ Library/
   _Raw/        originální nahrávky (plugin nečte)
   library.json, README.md, CREDITS.md
 ```
-174 samplů, 48 kHz / 24-bit, peak −1 dBFS. **Kategorie = složka** – přidáš WAV do složky (nebo novou složku) a po restartu pluginu / novém výběru LIBRARY je v seznamu.
+284 samplů (z toho 110 tonálních perkusí v `Body/`), 48 kHz / 24-bit, peak −1 dBFS. **Kategorie = složka** – přidáš WAV do složky (nebo novou složku) a po restartu pluginu / novém výběru LIBRARY je v seznamu.
 
-**Licence samplů:** Kenney (CC0), Oculus Audio Pack 01 (**CC BY 4.0 – v About/manuálu uveď autora**, text v `CREDITS.md`), zbytek vlastní syntéza.
+**Licence samplů:** Kenney (CC0), VSCO 2 CE (CC0), Oculus Audio Pack 01 (**CC BY 4.0 – v About/manuálu uveď autora**, text v `CREDITS.md`), zbytek vlastní syntéza.
 
 ---
 
@@ -151,6 +181,7 @@ Library/
 ## 7. Známá omezení 1.0
 
 - macOS build není notarizovaný (vyžaduje Apple Developer účet) – instalátor řeší karanténu.
-- Nepředrenderovaná nota daleko od ROOT zazní se zpožděním (≈ 0,1–0,3 s podle CPU).
+- Nepředrenderovaná nota daleko od ROOT zazní se zpožděním (≈ 0,1 s podle CPU).
+- Kontrola aktualizací funguje jen když jsou GitHub Releases veřejné (veřejný repozitář nebo samostatný veřejný repozitář pro vydání – nastavitelné `GUNMAN_UPDATE_REPO` v CMake).
 - UPWARD v OTT je aproximace (zesílení tichých částí přes nízký práh + makeup), ne plná upward komprese.
 - AU / AAX formáty nejsou součástí 1.0 (AU lze přidat jedním řádkem v CMake – `FORMATS VST3 AU`).

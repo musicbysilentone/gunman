@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 cmake_policy(SET CMP0091 NEW)
-project(GUNMAN VERSION 1.0.0 LANGUAGES C CXX)
+project(GUNMAN VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,6 +10,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>") # no VC+
 option(GUNMAN_BUILD_PLUGIN "Build the VST3 plugin" ON)
 option(GUNMAN_BUILD_TESTS  "Build the headless render test" ON)
 set(GUNMAN_JUCE_DIR "" CACHE PATH "Use a local JUCE checkout instead of downloading it")
+set(GUNMAN_UPDATE_REPO "musicbysilentone/gunman" CACHE STRING "GitHub owner/repo whose releases the plugin checks for updates")
 
 # ---- JUCE ---------------------------------------------------------------------------------
 if (GUNMAN_JUCE_DIR)
@@ -56,7 +57,8 @@ if (GUNMAN_BUILD_PLUGIN)
         JUCE_WEB_BROWSER=0
         JUCE_USE_CURL=0
         JUCE_VST3_CAN_REPLACE_VST2=0
-        JUCE_DISPLAY_SPLASH_SCREEN=0)
+        JUCE_DISPLAY_SPLASH_SCREEN=0
+        GUNMAN_UPDATE_REPO="${GUNMAN_UPDATE_REPO}")
 
     target_link_libraries(GUNMAN
         PRIVATE GunmanData juce::juce_audio_utils juce::juce_dsp

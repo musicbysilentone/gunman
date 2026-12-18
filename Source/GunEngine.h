@@ -136,9 +136,11 @@ inline void sampleFx (Mono& x, const Snapshot& p, const Sources& s, double f0, d
         IR ir = resample (s.sfCvIr->asIR(), ratio);
         IR mono; mono.l = ir.l;
         if (ir.stereo()) for (size_t i = 0; i < mono.l.size(); ++i) mono.l[i] = 0.5f * (ir.l[i] + ir.r[i]);
-        Mono wet = convolve (x, mono.l);
+        Mono src = x; filter (src, Biquad::highpass, 210); filter (src, Biquad::highpass, 210);
+        Mono wet = convolve (src, mono.l);
+        filter (wet, Biquad::highpass, 210);
         const float sc = mono.normalizeScale(), m = p["sfCvMix"];
-        for (size_t i = 0; i < N; ++i) x[i] = x[i] * (1 - m) + wet[i] * sc * m;
+        for (size_t i = 0; i < N; ++i) x[i] = x[i] * (1 - m * 0.3f) + wet[i] * sc * m * 1.6f;
     }
     if (p.on ("on_sfFl"))
     {
@@ -150,13 +152,14 @@ inline void sampleFx (Mono& x, const Snapshot& p, const Sources& s, double f0, d
 }
 
 //==============================================================================
-inline Stereo renderGun (const Snapshot& p, const Sources& s, int note)
+inline Stereo renderGun (const Snapshot& p, const Sources& s, int note, const std::function<bool()>& cancelled = {})
 {
+   #define GUN_CANCEL_POINT if (cancelled && cancelled()) return {};
     using namespace detail;
     const int root = p.ch ("root");
     const double semis = note - root + p["caliber"], ratio = std::pow (2.0, semis / 12.0);
     const double f0 = 440.0 * std::pow (2.0, (note + p["caliber"] - 69.0) / 12.0);
-    const double len = p["length"], tail = p.on ("on_rv") ? 0.5 : 0.05;
+    const double len = p["length"], tail = p.on ("on_rv") ? 0.3 : 0.02;
     const size_t N = (size_t) std::ceil ((len + tail) * kEngineRate);
     const float carn = 0.5f + p["carnage"], rec = p["recoil"] * 2.0f;
     const bool anySolo = p.on ("solo_tr") || p.on ("solo_nz") || p.on ("solo_bd") || p.on ("solo_sb");
@@ -201,6 +204,7 @@ inline Stereo renderGun (const Snapshot& p, const Sources& s, int note)
             pre.addMono (x);
         }
     }
+    GUN_CANCEL_POINT
     // ---- III body (re-tuned with the note)
     if (audible ("bd") && ! input.empty())
     {
@@ -210,12 +214,20 @@ inline Stereo renderGun (const Snapshot& p, const Sources& s, int note)
         double pos = std::min ((double) input.size() - 1, p["inStart"] / 1000.0 * kEngineRate);
         const bool pe = p.on ("on_pe");
         const float g = dbToGain (p["inGain"]);
-        for (size_t i = 0; i < N && pos < (double) input.size(); ++i)
+        size_t end = 0;
+        for (size_t i = 0; i < N && pos < (double) input.size(); ++i, end = i)
         {
             x[i] = readLinear (input, pos) * g;
             pos += pe ? expRamp (T (i), startPeak, base, peT) : base;
         }
+        // victim fade in / fade out (linear); the fade-out ends where the sample or the gun ends
+        end = std::min (end, (size_t) (len * kEngineRate));
+        const size_t fi = std::min (end, (size_t) (p["inFadeIn"] / 1000.0 * kEngineRate)), fo = std::min (end - fi, (size_t) (p["inFadeOut"] / 1000.0 * kEngineRate));
+        for (size_t i = 0; i < fi; ++i) x[i] *= (float) i / (float) fi;
+        for (size_t i = 0; i < fo; ++i) x[end - 1 - i] *= (float) i / (float) fo;
+        for (size_t i = end; i < N; ++i) x[i] = 0.0f;
         sampleFx (x, p, s, f0, ratio);
+        GUN_CANCEL_POINT
         const float dg = dbToGain (p["bdDrive"] * carn), fold = p["bdFold"];
         shapeOversampled (x, [=] (float v) { return bodyCurve (v, dg, fold, 0.0f); });
         if (p.on ("on_cb"))
@@ -229,21 +241,27 @@ inline Stereo renderGun (const Snapshot& p, const Sources& s, int note)
         const float lvl = p["bdLevel"];
         for (size_t i = 0; i < N; ++i) { pre.l[i] += x[i] * lvl; pre.r[i] += (i >= dl ? x[i - dl] : 0.0f) * lvl; }
     }
-    // ---- IV sub
+    // ---- IV sub: steady sine (no decay) -> tube saturation -> compressor, so it crunches with the gun in MASH
     if (audible ("sb"))
     {
         double ph = 0;
-        const double fStart = f0 * std::pow (2.0, p["sbPunch"] / 12.0), tau = p["sbDecay"] / 3000.0;
-        const float lvl = p["sbLevel"];
+        const double fStart = f0 * std::pow (2.0, p["sbPunch"] / 12.0);
         for (size_t i = 0; i < N; ++i)
         {
             const double t = T (i);
-            const float e = t < 0.003 ? lvl * (float) (t / 0.003) : t < 0.02 ? lvl : lvl * (float) std::exp (-(t - 0.02) / tau);
-            sub[i] = (float) std::sin (juce::MathConstants<double>::twoPi * ph) * e;
+            sub[i] = (float) std::sin (juce::MathConstants<double>::twoPi * ph) * (t < 0.003 ? (float) (t / 0.003) : 1.0f);
             ph += expRamp (t, fStart, f0, 0.035) / kEngineRate;
         }
-        filter (sub, Biquad::lowpass, p["sbXover"] * 1.6);
+        const float sd = p["sbDrive"], sg = dbToGain (sd);
+        shapeOversampled (sub, [=] (float v) { return distCurve (DistMode::tube, v * 0.9f, sg, 0.0f, 3); });
+        filter (sub, Biquad::highpass, 20);
+        Compressor c; c.threshold = -4 - 26 * p["sbComp"]; c.ratio = 1 + 9 * p["sbComp"]; c.attack = 0.001f; c.release = 0.06f; c.knee = 3;
+        c.run (sub);
+        filter (sub, Biquad::lowpass, std::max (400.0, p["sbXover"] * 7.0)); // keep the tube grit, drop the fizz
+        float pk = 0; for (auto v : sub) pk = std::max (pk, std::abs (v));
+        if (pk > 1e-6f) for (auto& v : sub) v *= p["sbLevel"] / pk;
     }
+    GUN_CANCEL_POINT
 
     // ===== The Ritual =====
     Stereo& x = pre;
@@ -259,15 +277,20 @@ inline Stereo renderGun (const Snapshot& p, const Sources& s, int note)
         filter (wet, Biquad::highpass, 30);
         filter (wet, Biquad::lowpass, p[(k + "tone").toRawUTF8()]);
         for (size_t i = 0; i < N; ++i) { x.l[i] = wet.l[i] * mix * 0.8f + x.l[i] * (1 - mix); x.r[i] = wet.r[i] * mix * 0.8f + x.r[i] * (1 - mix); }
+        GUN_CANCEL_POINT
     }
     if (p.on ("on_cv") && s.cvIr)
     {
         IR ir = s.cvIr->asIR(); if (p.on ("cvKey")) ir = resample (ir, ratio);
-        const Stereo wet = convolve (x, ir, true);
+        Stereo src = x; filter (src, Biquad::highpass, 210); filter (src, Biquad::highpass, 210); // convolve only >= 210 Hz
+        Stereo wet = convolve (src, ir, true);
+        filter (wet, Biquad::highpass, 210);
         const float m = p["cvMix"];
-        x.scale (1 - m * 0.6f); x.add (wet, m * 1.2f);
+        x.scale (1 - m * 0.3f); x.add (wet, m * 1.6f);
+        GUN_CANCEL_POINT
     }
     if (p.on ("on_ott")) ott (x, std::min (1.0f, p["ottDepth"] * carn), p["ottTime"], p["ottUp"], p["ottDown"]);
+    GUN_CANCEL_POINT
     if (p.on ("on_fm"))
     {
         const auto [va, vb] = vowelPair (p.ch ("fmVowel"));
@@ -297,7 +320,7 @@ inline Stereo renderGun (const Snapshot& p, const Sources& s, int note)
     if (p.on ("on_gt") && p["gtChop"] >= 0.5f)
         for (size_t i = 0; i < N; ++i) { const float c = chop (T (i), p["gtChop"]); x.l[i] *= c; x.r[i] *= c; }
 
-    // fades + length (applies to the chain and the sub)
+    // fades + length, linear (gun and sub end exactly at LENGTH)
     {
         const double fi = std::min (p["fadeIn"] / 1000.0, len * 0.9), fo = std::min (p["fadeOut"] / 1000.0, len - fi), foStart = std::max (fi, len - fo);
         for (size_t i = 0; i < N; ++i)
@@ -305,23 +328,52 @@ inline Stereo renderGun (const Snapshot& p, const Sources& s, int note)
             const double t = T (i);
             double e = fi > 0 && t < fi ? t / fi : 1.0;
             if (t >= len) e = 0; else if (t > foStart) e *= (len - t) / std::max (1e-6, len - foStart);
-            const float ef = (float) e;
-            x.l[i] = (x.l[i] + sub[i]) * ef; x.r[i] = (x.r[i] + sub[i]) * ef;
+            x.l[i] *= (float) e; x.r[i] *= (float) e; sub[i] *= (float) e;
         }
     }
+    // reverb on the gun only (never the sub), highpassed so it cannot leave a low tail
     if (p.on ("on_rv") && s.rvIr)
     {
-        const Stereo wet = convolve (x, s.rvIr->asIR(), true);
+        Stereo src = x; filter (src, Biquad::highpass, 210);
+        Stereo wet = convolve (src, s.rvIr->asIR(), true);
+        filter (wet, Biquad::highpass, 210);
         x.add (wet, p["rvMix"]);
+        GUN_CANCEL_POINT
+    }
+    // MASH: sub + gun through one tube stage and OTT together -> the crunchy texture
+    x.addMono (sub);
+    if (const float mash = p["mash"]; mash > 0.0f)
+    {
+        Stereo wet = x;
+        const float g = dbToGain (4.0f + 20.0f * mash);
+        shapeOversampled (wet, [=] (float v) { return distCurve (DistMode::tube, v, g, 0.1f, 3); });
+        filter (wet, Biquad::highpass, 20);
+        ott (wet, 0.35f + 0.5f * mash, 0.2f, 0.6f, 0.7f);
+        float pkx = 0, pkw = 0;
+        for (size_t i = 0; i < N; ++i) { pkx = std::max (pkx, std::abs (x.l[i])); pkw = std::max (pkw, std::abs (wet.l[i])); }
+        const float match = pkw > 1e-6f ? pkx / pkw : 1.0f;
+        x.scale (1 - mash * 0.7f); x.add (wet, mash * 0.7f * match);
+        GUN_CANCEL_POINT
+    }
+    if (p.on ("on_ph"))
+    {
+        static const int poleCounts[] = { 2, 4, 6, 8, 12 };
+        phaser (x, p["phRate"], poleCounts[juce::jlimit (0, 4, p.ch ("phPoles"))], p["phDepth"], p["phDepth2"], p["phFreq"], p["phFeedback"], p["phPhase"], p["phMix"]);
     }
     if (p.on ("on_cl"))
     {
         const float g = dbToGain (p["clDrive"]);
         for (size_t i = 0; i < N; ++i) { x.l[i] = juce::jlimit (-1.0f, 1.0f, x.l[i] * g); x.r[i] = juce::jlimit (-1.0f, 1.0f, x.r[i] * g); }
     }
+    // hard stop of any tail: linear fade to silence over the short tail after LENGTH
+    {
+        const size_t a0 = (size_t) (len * kEngineRate);
+        for (size_t i = a0; i < N; ++i) { const float k = 1.0f - (float) (i - a0) / (float) std::max<size_t> (1, N - a0); x.l[i] *= k; x.r[i] *= k; }
+    }
     float pk = 0;
     for (size_t i = 0; i < N; ++i) pk = std::max ({ pk, std::abs (x.l[i]), std::abs (x.r[i]) });
     if (pk > 1e-6f) x.scale (0.966f / pk);
     return x;
+   #undef GUN_CANCEL_POINT
 }
 } // namespace gun

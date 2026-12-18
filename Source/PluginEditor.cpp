@@ -1,5 +1,12 @@
 #include "PluginEditor.h"
 
+#ifndef JucePlugin_VersionString
+ #define JucePlugin_VersionString "0.0.0"
+#endif
+#ifndef GUNMAN_UPDATE_REPO
+ #define GUNMAN_UPDATE_REPO "musicbysilentone/gunman"
+#endif
+
 using namespace ui;
 
 namespace
@@ -11,6 +18,42 @@ const char* noteName (int n)
     return s.toRawUTF8();
 }
 } // namespace
+
+//==============================================================================
+// Checks GitHub releases once per session; the editor shows an UPDATE button when a newer version exists.
+struct UpdateInfo { juce::String version, pageUrl, assetUrl, assetName; };
+
+static bool isNewer (const juce::String& remote, const juce::String& local)
+{
+    juce::StringArray a, b; a.addTokens (remote.trimCharactersAtStart ("vV"), ".", ""); b.addTokens (local, ".", "");
+    for (int i = 0; i < 3; ++i) { const int x = a[i].getIntValue(), y = b[i].getIntValue(); if (x != y) return x > y; }
+    return false;
+}
+
+static void checkForUpdate (std::function<void (UpdateInfo)> onFound)
+{
+    juce::Thread::launch ([onFound]
+    {
+        juce::URL url ("https://api.github.com/repos/" GUNMAN_UPDATE_REPO "/releases/latest");
+        auto stream = url.createInputStream (juce::URL::InputStreamOptions (juce::URL::ParameterHandling::inAddress)
+                                                 .withConnectionTimeoutMs (6000)
+                                                 .withExtraHeaders ("Accept: application/vnd.github+json\r\nUser-Agent: GUNMAN"));
+        if (stream == nullptr) return;
+        auto json = juce::JSON::parse (stream->readEntireStreamAsString());
+        const auto tag = json["tag_name"].toString();
+        if (tag.isEmpty() || ! isNewer (tag, JucePlugin_VersionString)) return;
+        UpdateInfo info { tag, json["html_url"].toString(), {}, {} };
+       #if JUCE_MAC
+        const juce::String want ("macOS");
+       #else
+        const juce::String want ("Windows");
+       #endif
+        if (auto* assets = json["assets"].getArray())
+            for (auto& a : *assets)
+                if (a["name"].toString().contains (want)) { info.assetUrl = a["browser_download_url"].toString(); info.assetName = a["name"].toString(); }
+        juce::MessageManager::callAsync ([onFound, info] { onFound (info); });
+    });
+}
 
 //==============================================================================
 class GunmanContent : public juce::Component, public juce::FileDragAndDropTarget, private juce::Timer
@@ -35,12 +78,30 @@ public:
         sizeBox.setTooltip ("Window size");
         addAndMakeVisible (sizeBox);
 
+        // presets
+        prevPreset.setButtonText (juce::String::fromUTF8 ("\xe2\x97\x80")); nextPreset.setButtonText (juce::String::fromUTF8 ("\xe2\x96\xb6"));
+        savePreset.setButtonText ("SAVE"); savePreset.setTooltip ("Save the current sound as a user preset");
+        prevPreset.onClick = [this] { stepPreset (-1); }; nextPreset.onClick = [this] { stepPreset (+1); };
+        savePreset.onClick = [this] { saveUserPreset(); };
+        presetBox.onChange = [this] { if (! updatingPresets) applyPresetId (presetBox.getSelectedId()); };
+        for (auto* c : std::initializer_list<juce::Component*> { &prevPreset, &nextPreset, &savePreset, &presetBox }) addAndMakeVisible (c);
+        rebuildPresets();
+
+        updateBtn.setButtonText ("UPDATE");
+        updateBtn.setColour (juce::TextButton::buttonColourId, red);
+        updateBtn.setColour (juce::TextButton::textColourOffId, ink);
+        updateBtn.onClick = [this] { offerUpdate(); };
+        addChildComponent (updateBtn);
+        juce::Component::SafePointer<GunmanContent> safe (this);
+        static bool checked = false;
+        if (! checked) { checked = true; checkForUpdate ([safe] (UpdateInfo i) { if (safe) { safe->update = i; safe->updateBtn.setTooltip ("GUNMAN " + i.version + " is available"); safe->updateBtn.setVisible (true); } }); }
+
         // ---- victim
         addAndMakeVisible (inWave); inWave.emptyText = "no sample";
         loadBtn.setButtonText ("LOAD / DROP ANY SOUND"); loadBtn.onClick = [this] { chooseUser (GunmanProcessor::Slot::input); };
         addAndMakeVisible (loadBtn);
-        addPicker (inPick, "inLib", "");
-        addKnobs (victimKnobs, { "inStart", "inTune", "inGain" });
+        addPicker (inPick, "inLib", "body");
+        addKnobs (victimKnobs, { "inStart", "inTune", "inGain", "inFadeIn", "inFadeOut" });
 
         // ---- layers
         layerToggles (0, "tr"); layerToggles (1, "nz"); layerToggles (2, "bd"); layerToggles (3, "sb");
@@ -50,18 +111,18 @@ public:
         addAndMakeVisible (*segTr); addAndMakeVisible (*segNz);
         addPicker (trPick, "trLib", "transient");
         addPicker (nzPick, "nzLib", "noise");
-        addPicker (bdPick, "inLib", "");
-        addKnobs (layerKnobs[0], { "trLevel", "trTone", "trPitch", "trDecay" }, juce::Colour (0xffff4a52));
-        addKnobs (layerKnobs[1], { "nzLevel", "nzColor", "nzWidth", "nzDecay", "nzGate" }, juce::Colour (0xffc9b8b2));
-        addKnobs (layerKnobs[2], { "bdLevel", "bdDrive", "bdFold", "bdWidth" }, juce::Colour (0xffff3b45));
-        addKnobs (layerKnobs[3], { "sbLevel", "sbPunch", "sbDecay", "sbXover" }, juce::Colour (0xffe2747a));
+        addPicker (bdPick, "inLib", "body");
+        addKnobs (layerKnobs[0], { "trLevel", "trTone", "trPitch", "trDecay" }, juce::Colour (0xffd0646a));
+        addKnobs (layerKnobs[1], { "nzLevel", "nzColor", "nzWidth", "nzDecay", "nzGate" }, juce::Colour (0xffbfb3ae));
+        addKnobs (layerKnobs[2], { "bdLevel", "bdDrive", "bdFold", "bdWidth" }, juce::Colour (0xffc2454c));
+        addKnobs (layerKnobs[3], { "sbLevel", "sbPunch", "sbDrive", "sbComp", "sbXover" }, juce::Colour (0xffd8898d));
 
         // ---- weapon
         addAndMakeVisible (outWave);
         addKnobs (weaponKnobs, { "caliber", "recoil", "carnage", "length", "fadeIn", "fadeOut" });
         exportBtn.setButtonText ("EXPORT WAV");
         exportBtn.setColour (juce::TextButton::buttonColourId, red);
-        exportBtn.setColour (juce::TextButton::textColourOffId, bg);
+        exportBtn.setColour (juce::TextButton::textColourOffId, ink);
         exportBtn.onClick = [this] { exportWav(); };
         addAndMakeVisible (exportBtn);
         addAndMakeVisible (dragOut);
@@ -84,6 +145,13 @@ public:
         addCard (ritual, 9, "GATE", "on_gt", { "gtChop" }, "", "", false, 2);
         addCard (ritual, 10, "REVERB", "on_rv", { "rvMix" }, "", "rvIr", false, 2);
         addCard (ritual, 11, "CLIPPER", "on_cl", { "clDrive" }, "", "", false, 2);
+
+        // ---- the barrel: MASH + output phaser
+        addKnobs (barrelKnobs, { "mash" });
+        phLed = std::make_unique<Led> (proc, "on_ph", "Phaser on/off"); addAndMakeVisible (*phLed);
+        phPoles = std::make_unique<ChoiceBox> (proc, "phPoles"); addAndMakeVisible (*phPoles);
+        phPoles->setTooltip ("Poles");
+        addKnobs (phKnobs, { "phRate", "phDepth", "phDepth2", "phFreq", "phFeedback", "phPhase", "phMix" });
 
         // ---- trigger
         modeSeg = std::make_unique<Segmented> (proc, "mode"); addAndMakeVisible (*modeSeg);
@@ -115,13 +183,14 @@ public:
         juce::Path cross; cross.addRectangle (30, 12, 3, 40); cross.addRectangle (21, 22, 21, 3);
         g.setColour (red); g.fillPath (cross);
         g.setFont (Fonts::g (48)); g.drawText ("GUNMAN", 50, 4, 260, 50, juce::Justification::centredLeft);
-        g.setColour (dim); g.setFont (Fonts::s (9.5f)); g.drawText ("TEAROUT GUN FORGE  /  v1.0", 52, 46, 260, 14, juce::Justification::centredLeft);
+        g.setColour (dim); g.setFont (Fonts::s (9.5f)); g.drawText ("TEAROUT GUN FORGE  /  v" JucePlugin_VersionString, 52, 46, 260, 14, juce::Justification::centredLeft);
         g.setFont (Fonts::m (11));
-        g.drawText ("ROOT", 640, 20, 40, 24, juce::Justification::centredRight);
+        g.drawText ("ROOT", 648, 20, 40, 24, juce::Justification::centredRight);
         if (! proc.library.isValid())
         {
             g.setColour (hot);
-            g.drawText ("Library not found - click LIBRARY and pick the GUNMAN Library folder", 300, 20, 330, 24, juce::Justification::centred, true);
+            g.setFont (Fonts::m (10));
+            g.drawText ("Library not found - click LIBRARY and pick the GUNMAN Library folder", 320, 48, 540, 14, juce::Justification::centredLeft, true);
         }
 
         drawPanel (g, { 10, 74, 250, 370 }, "The Victim", "INPUT");
@@ -129,7 +198,14 @@ public:
         drawPanel (g, { 970, 74, 260, 370 }, "The Weapon", "OUTPUT");
         drawPanel (g, { 10, 454, 1220, 180 }, "The Torture", "SAMPLE FX  /  BODY ONLY, BEFORE DRIVE");
         drawPanel (g, { 10, 644, 1220, 350 }, "The Ritual", "FX CHAIN  /  BODY + TRANSIENT + NOISE");
-        drawPanel (g, { 10, 1004, 1220, 138 }, "The Trigger", "");
+        drawPanel (g, { 10, 1004, 1220, 130 }, "The Barrel", "MASTER  /  MASH + PHASER");
+        drawPanel (g, { 10, 1144, 1220, 138 }, "The Trigger", "");
+        { // phaser box
+            auto pr = juce::Rectangle<int> (300, 1036, 920, 90);
+            g.setColour (inset); g.fillRect (pr); g.setColour (line2); g.drawRect (pr);
+            g.setColour (ink); g.setFont (Fonts::s (11.5f, true)); g.drawText ("PHASER", pr.getX() + 10, pr.getY() + 6, 100, 18, juce::Justification::centredLeft);
+            g.setColour (dim); g.setFont (Fonts::m (10)); g.drawText ("POLES", pr.getX() + 10, pr.getY() + 32, 60, 18, juce::Justification::centredLeft);
+        }
 
         // victim sample name
         g.setColour (dim); g.setFont (Fonts::m (10.5f));
@@ -138,7 +214,7 @@ public:
         // layer columns
         static const char* nums[] = { "I", "II", "III", "IV" };
         static const char* names[] = { "TRANSIENT", "NOISE", "BODY", "SUB" };
-        static const juce::uint32 cols[] = { 0xffff4a52, 0xffc9b8b2, 0xffff3b45, 0xffe2747a };
+        static const juce::uint32 cols[] = { 0xffd0646a, 0xffbfb3ae, 0xffc2454c, 0xffd8898d };
         for (int i = 0; i < 4; ++i)
         {
             auto c = layerRect (i);
@@ -152,7 +228,7 @@ public:
                 auto tag = juce::Rectangle<int> (c.getX() + 8, c.getY() + 44, c.getWidth() - 16, 24);
                 g.setColour (line2); g.drawRect (tag);
                 g.setColour (dim); g.setFont (Fonts::m (10));
-                g.drawText (i == 2 ? "FROM YOUR SAMPLE" : "SINE / KEY-TRACKED", tag, juce::Justification::centred);
+                g.drawText (i == 2 ? "FROM YOUR SAMPLE" : "SINE > TUBE > COMP", tag, juce::Justification::centred);
             }
         }
         for (auto* set : { &torture, &ritual })
@@ -164,7 +240,7 @@ public:
                 g.setColour (ink); g.setFont (Fonts::s (11.5f, true)); g.drawText (c->name, c->bounds.getX() + 30, c->bounds.getY() + 6, c->bounds.getWidth() - 80, 18, juce::Justification::centredLeft, true);
             }
         g.setColour (dim); g.setFont (Fonts::m (10.5f));
-        g.drawText ("PC keys A-K  /  octave " + juce::String (octave), 20, 1110, 220, 26, juce::Justification::centredLeft, true);
+        g.drawText ("PC keys A-K  /  octave " + juce::String (octave), 20, 1250, 220, 26, juce::Justification::centredLeft, true);
     }
 
     void resized() override
@@ -174,13 +250,15 @@ public:
         resetBtn.setBounds (1066, 18, 76, 28);
         diceBtn.setBounds (966, 18, 92, 28);
         libBtn.setBounds (866, 18, 92, 28);
-        rootBox.setBounds (686, 18, 72, 28);
+        rootBox.setBounds (692, 18, 68, 28);
+        updateBtn.setBounds (768, 18, 90, 28);
+        prevPreset.setBounds (320, 18, 26, 28); presetBox.setBounds (348, 18, 200, 28); nextPreset.setBounds (550, 18, 26, 28); savePreset.setBounds (580, 18, 58, 28);
 
         // victim
         inWave.setBounds (20, 112, 230, 80);
         loadBtn.setBounds (20, 198, 230, 32);
         inPick->setBounds (20, 256, 230, 26);
-        layoutKnobRow (victimKnobs, { 20, 296, 230, 74 });
+        layoutKnobGrid (victimKnobs, { 20, 290, 230, 148 }, 3, 74);
 
         // layers
         for (int i = 0; i < 4; ++i)
@@ -209,9 +287,13 @@ public:
         layoutCards (ritual, { 20, 678, 1200, 306 }, { { 0, 1, 2, 3 }, { 4, 5, 6, 7, 8, 9, 10 } });
 
         // trigger
-        modeSeg->setBounds (20, 1044, 210, 26);
-        octDn.setBounds (20, 1078, 44, 28); octUp.setBounds (186, 1078, 44, 28);
-        keyboard.setBounds (240, 1014, 980, 118);
+        barrelKnobs[0]->setBounds (150, 1040, 110, 86);
+        phLed->setBounds (1172, 1042, 40, 22);
+        phPoles->setBounds (360, 1066, 70, 26);
+        { auto r = juce::Rectangle<int> (440, 1040, 720, 84); const int w = r.getWidth() / phKnobs.size(); for (auto* k : phKnobs) k->setBounds (r.removeFromLeft (w)); }
+        modeSeg->setBounds (20, 1184, 210, 26);
+        octDn.setBounds (20, 1218, 44, 28); octUp.setBounds (186, 1218, 44, 28);
+        keyboard.setBounds (240, 1154, 980, 118);
         keyboard.setKeyWidth (980.0f / 35.0f);
     }
 
@@ -270,7 +352,7 @@ private:
         c->led->onStateChange = [this] { repaint(); };
         addAndMakeVisible (*c->led);
         if (*choiceId) c->extra = std::make_unique<ChoiceBox> (proc, choiceId);
-        if (*irKey) { auto sp = std::make_unique<SamplePicker> (proc, irKey, "ir", false); pickers.push_back (sp.get()); c->extra = std::move (sp); }
+        if (*irKey) { auto sp = std::make_unique<SamplePicker> (proc, irKey, "ir", true); pickers.push_back (sp.get()); c->extra = std::move (sp); }
         if (c->extra) addAndMakeVisible (*c->extra);
         if (keyTrack) { c->key = std::make_unique<TextToggle> (proc, "cvKey", "KEY-TRACK"); addAndMakeVisible (*c->key); }
         for (auto id : knobIds) addAndMakeVisible (c->knobs.add (new Knob (proc, id)));
@@ -303,13 +385,12 @@ private:
                 auto r = c->bounds.reduced (6);
                 c->led->setBounds (r.getRight() - 38, r.getY(), 38, 22);
                 r.removeFromTop (26);
-                if (c->extra || c->key)
+                if (c->extra)
                 {
-                    auto line = r.removeFromTop (24);
-                    if (c->key) c->key->setBounds (line.removeFromRight (82).withTrimmedLeft (4));
-                    if (c->extra) c->extra->setBounds (line);
+                    c->extra->setBounds (r.removeFromTop (24));
                     r.removeFromTop (4);
                 }
+                if (c->key) c->key->setBounds (r.removeFromRight (86).withTrimmedLeft (4).withSizeKeepingCentre (82, 26));
                 const int kw = juce::jmin (66, r.getWidth() / juce::jmax (1, c->knobs.size()));
                 for (int k = 0; k < c->knobs.size(); ++k) c->knobs[k]->setBounds (r.getX() + k * kw, r.getY(), kw, juce::jmin (74, r.getHeight()));
             }
@@ -369,12 +450,92 @@ private:
         if (auto in = proc.getInputAudio(); in != shownInput) { shownInput = in; auto m = in ? in->mono() : gun::Mono(); inWave.setData (in ? &m : nullptr); repaint (20, 230, 230, 24); }
         const int root = (int) proc.apvts.getRawParameterValue ("root")->load();
         if (rootBox.getSelectedId() != root) rootBox.setSelectedId (root, juce::dontSendNotification);
-        if (++tick % 6 == 0) for (auto* p : pickers) p->refresh();
+        if (++tick % 6 == 0) { for (auto* p : pickers) p->refresh(); if (presetBox.getText() != proc.presetName && ! presetBox.isPopupActive()) presetBox.setText (proc.presetName, juce::dontSendNotification); }
         if (! focusGrabbed && isShowing()) { keyboard.grabKeyboardFocus(); focusGrabbed = true; }
+    }
+
+    void rebuildPresets()
+    {
+        updatingPresets = true;
+        presetBox.clear (juce::dontSendNotification);
+        presetBox.addSectionHeading ("Factory");
+        auto f = proc.getFactoryPresetNames();
+        for (int i = 0; i < f.size(); ++i) presetBox.addItem (f[i], i + 1);
+        userPresets = proc.getUserPresets();
+        if (! userPresets.isEmpty()) presetBox.addSectionHeading ("User");
+        for (int i = 0; i < userPresets.size(); ++i) presetBox.addItem (userPresets[i].getFileNameWithoutExtension(), 1000 + i);
+        presetBox.setText (proc.presetName, juce::dontSendNotification);
+        updatingPresets = false;
+    }
+    void applyPresetId (int id)
+    {
+        if (id >= 1000) proc.loadUserPreset (userPresets[id - 1000]);
+        else if (id > 0) proc.loadFactoryPreset (id - 1);
+        refreshPickers();
+    }
+    void stepPreset (int d)
+    {
+        juce::Array<int> ids; for (int i = 0; i < presetBox.getNumItems(); ++i) ids.add (presetBox.getItemId (i));
+        if (ids.isEmpty()) return;
+        int cur = ids.indexOf (presetBox.getSelectedId());
+        cur = cur < 0 ? 0 : (cur + d + ids.size()) % ids.size();
+        presetBox.setSelectedId (ids[cur], juce::sendNotificationSync);
+    }
+    void saveUserPreset()
+    {
+        chooser = std::make_unique<juce::FileChooser> ("Save GUNMAN preset", proc.getUserPresetDir().getChildFile (proc.presetName + ".gunman"), "*.gunman");
+        chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::warnAboutOverwriting,
+                              [this] (const juce::FileChooser& fc)
+                              {
+                                  auto f = fc.getResult(); if (f == juce::File()) return;
+                                  if (! f.hasFileExtension ("gunman")) f = f.withFileExtension ("gunman");
+                                  if (proc.saveUserPreset (f)) rebuildPresets();
+                              });
+    }
+    void offerUpdate()
+    {
+        auto opts = juce::MessageBoxOptions().withIconType (juce::MessageBoxIconType::InfoIcon).withTitle ("GUNMAN " + update.version)
+                        .withMessage ("A new version of GUNMAN is available (you have " JucePlugin_VersionString ").\n\nDownload it now? The zip is saved to your Downloads folder; "
+                                      "close your DAW and run the installer inside it.")
+                        .withButton ("Download").withButton ("Later");
+        juce::AlertWindow::showAsync (opts, [this] (int r)
+        {
+            if (r != 1) return;
+            if (update.assetUrl.isEmpty()) { juce::URL (update.pageUrl).launchInDefaultBrowser(); return; }
+            updateBtn.setButtonText ("DOWNLOADING"); updateBtn.setEnabled (false);
+            auto target = juce::File::getSpecialLocation (juce::File::userHomeDirectory).getChildFile ("Downloads").getChildFile (update.assetName);
+            juce::Component::SafePointer<GunmanContent> safe (this);
+            juce::Thread::launch ([safe, target, url = update.assetUrl]
+            {
+                target.getParentDirectory().createDirectory();
+                bool ok = false;
+                if (auto in = juce::URL (url).createInputStream (juce::URL::InputStreamOptions (juce::URL::ParameterHandling::inAddress).withConnectionTimeoutMs (15000)))
+                {
+                    target.deleteFile();
+                    juce::FileOutputStream out (target);
+                    ok = out.openedOk() && out.writeFromInputStream (*in, -1) > 0;
+                }
+                juce::MessageManager::callAsync ([safe, target, ok]
+                {
+                    if (! safe) return;
+                    safe->updateBtn.setButtonText ("UPDATE"); safe->updateBtn.setEnabled (true);
+                    if (ok && target.existsAsFile()) target.revealToUser();
+                    else juce::URL (safe->update.pageUrl).launchInDefaultBrowser();
+                });
+            });
+        });
     }
 
     GunmanProcessor& proc;
     GunmanEditor& editor;
+    juce::TextButton prevPreset, nextPreset, savePreset, updateBtn;
+    juce::ComboBox presetBox;
+    juce::Array<juce::File> userPresets;
+    bool updatingPresets = false;
+    UpdateInfo update;
+    juce::OwnedArray<Knob> barrelKnobs, phKnobs;
+    std::unique_ptr<Led> phLed;
+    std::unique_ptr<ChoiceBox> phPoles;
     juce::TextButton libBtn, diceBtn, resetBtn, loadBtn, exportBtn, octDn, octUp;
     juce::ComboBox rootBox, sizeBox;
     Wave inWave { juce::Colour (0xff8a7a76) }, outWave { red };

@@ -52,7 +52,7 @@ public:
     {
         std::lock_guard<std::mutex> g (lock);
         root = dir; entries.clear(); cache.clear();
-        static const std::pair<const char*, const char*> kinds[] = { { "Transients", "transient" }, { "Noise", "noise" }, { "IR", "ir" } };
+        static const std::pair<const char*, const char*> kinds[] = { { "Body", "body" }, { "Transients", "transient" }, { "Noise", "noise" }, { "IR", "ir" } };
         for (auto& [folder, type] : kinds)
         {
             auto base = dir.getChildFile (folder);
@@ -119,7 +119,7 @@ public:
         auto s = f.getFileNameWithoutExtension().replaceCharacter ('_', ' ');
         juce::StringArray w; w.addTokens (s, " ", "");
         for (auto& t : w) t = t.substring (0, 1).toUpperCase() + t.substring (1);
-        if (w.size() > 1 && w[0] == "Ir") w.remove (0);
+        if (w.size() > 1 && (w[0] == "Ir" || w[0] == "Body")) w.remove (0);
         return w.joinIntoString (" ");
     }
 

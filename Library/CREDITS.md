@@ -1,12 +1,13 @@
 # GUNMAN Factory Library – zdroje a licence
 
-Knihovna obsahuje 139 souborů ze tří zdrojů:
+Knihovna obsahuje 284 souborů ze čtyř zdrojů:
 
 | Zdroj | Licence | Souborů | Povinnost |
 |---|---|---|---|
-| Kenney – Impact Sounds + Interface Sounds (www.kenney.nl) | CC0 1.0 | 40 | žádná (kredit dobrovolný) |
-| Oculus Audio Pack 01 – Oculus VR, LLC | CC BY 4.0 | 46 | **uvést autora** v pluginu (About / manuál) |
-| GUNMAN syntéza (vygenerováno) | vlastní dílo | 53 | žádná |
+| Kenney – Impact Sounds + Interface Sounds (www.kenney.nl) | CC0 1.0 | 52 | žádná (kredit dobrovolný) |
+| Oculus Audio Pack 01 – Oculus VR, LLC | CC BY 4.0 | 61 | **uvést autora** v pluginu (About / manuál) |
+| GUNMAN syntéza (vygenerováno) | vlastní dílo | 61 | žádná |
+| VSCO 2 Community Edition – Versilian Studios (tonální perkuse v `Body/`) | CC0 1.0 | 110 | žádná (kredit dobrovolný) |
 
 ## Povinný kredit (CC BY 4.0) – vložit do About okna a manuálu
 

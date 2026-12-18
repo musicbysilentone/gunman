@@ -25,7 +25,7 @@ int main (int argc, char** argv)
 
     auto p = gun::Snapshot::defaults();
     gun::Sources s;
-    s.input = lib.get ("Noise/Grit/grit_circularsaw_01.wav");
+    s.input = lib.get ("Body/Marimba/body_marimba_05.wav");
     s.transient = lib.get ("Transients/Anvil/anvil_forge_01.wav");
     s.noise = lib.get ("Noise/Grit/grit_fizz_synth_01.wav");
     s.cvIr = lib.get ("IR/Metal/ir_steel_pipe_01.wav");

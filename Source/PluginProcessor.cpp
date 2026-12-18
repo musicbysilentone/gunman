@@ -1,10 +1,11 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "Presets.h"
 
 namespace
 {
 const char* kDefaults[][2] = {
-    { "inLib", "Noise/Grit/grit_circularsaw_01.wav" },
+    { "inLib", "Body/Marimba/body_marimba_05.wav" },
     { "trLib", "Transients/Anvil/anvil_forge_01.wav" },
     { "nzLib", "Noise/Grit/grit_fizz_synth_01.wav" },
     { "cvIr", "IR/Metal/ir_steel_pipe_01.wav" },
@@ -88,12 +89,16 @@ void GunmanProcessor::run()
         bool haveSources = false;
 
         auto needs = [&] (int n) { const juce::SpinLock::ScopedLockType l (cacheLock); return cache[(size_t) n].ver != v; };
-        auto renderNote = [&] (int n)
+        auto anyWanted = [this] { for (auto& w : wanted) if (w.load()) return true; return false; };
+        auto renderNote = [&] (int n, bool background = false)
         {
             if (n < 0 || n > 127 || ! needs (n)) return;
             if (! haveSources) { src = resolveSources(); haveSources = true; }
-            auto buf = std::make_shared<const gun::Stereo> (gun::renderGun (snap, src, n));
-            if (version.load() != v) return; // parameters moved on, drop it
+            // stop at once when settings change, or (for background work) when a played note is waiting
+            auto cancelled = [&] { return threadShouldExit() || version.load() != v || (background && anyWanted()); };
+            auto out = gun::renderGun (snap, src, n, cancelled);
+            if (out.size() == 0 || version.load() != v) return;
+            auto buf = std::make_shared<const gun::Stereo> (std::move (out));
             const juce::SpinLock::ScopedLockType l (cacheLock);
             cache[(size_t) n] = { buf, v };
         };
@@ -102,13 +107,12 @@ void GunmanProcessor::run()
         bool idle = true;
         for (int n = 0; n < 128 && version.load() == v && ! threadShouldExit(); ++n)
             if (wanted[(size_t) n].exchange (false)) { renderNote (n); idle = false; }
-        if (version.load() == v) renderNote (root);
-        auto anyWanted = [this] { for (auto& w : wanted) if (w.load()) return true; return false; };
+        if (version.load() == v && ! anyWanted()) renderNote (root, true);
         for (int k = 1; k <= 24 && version.load() == v && ! threadShouldExit(); ++k)
             for (int n : { root + k, root - k })
             {
                 if (anyWanted()) { idle = false; k = 99; break; } // a played note jumps the queue
-                if (n >= 0 && n < 128 && needs (n)) { idle = false; renderNote (n); }
+                if (n >= 0 && n < 128 && needs (n)) { idle = false; renderNote (n, true); }
             }
         if (idle && version.load() == v) wake.wait (200);
     }
@@ -154,8 +158,8 @@ void GunmanProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
                 if (v.pending)
                 {
                     const auto& c = cache[(size_t) v.note];
-                    // current version, or an older render after ~300 ms so a held-up note still sounds
-                    if (c.buf && (c.ver == ver || v.pendingBlocks * n > (int) (0.3 * hostRate)))
+                    // only ever the current version - an old render would play the previous sample/settings
+                    if (c.buf && c.ver == ver)
                     { v.buf = c.buf; v.pending = false; v.active = true; v.pos = 0; }
                     else { ++v.pendingBlocks; wanted[(size_t) v.note].store (true); }
                 }
@@ -194,8 +198,19 @@ void GunmanProcessor::setLibrarySample (const juce::String& key, const juce::Str
 
 void GunmanProcessor::stepLibrarySample (const juce::String& key, const juce::String& type, int delta)
 {
+    if (key == "inLib" && hasUserInput())
+    {
+        // user sample: step through the audio files in the same folder on disk
+        const juce::File cur (getString ("userIn"));
+        auto files = cur.getParentDirectory().findChildFiles (juce::File::findFiles, false, "*.wav;*.aif;*.aiff;*.flac;*.mp3;*.ogg");
+        files.sort();
+        if (files.isEmpty()) return;
+        int idx = juce::jmax (0, files.indexOf (cur));
+        idx = (idx + delta + files.size()) % files.size();
+        loadUserFile (Slot::input, files[idx]);
+        return;
+    }
     auto list = library.list (type);
-    if (key == "inLib") { auto t = library.list ("transient"), i = library.list ("ir"); list.insert (list.end(), t.begin(), t.end()); list.insert (list.end(), i.begin(), i.end()); }
     if (list.empty()) return;
     const auto cur = getString (key);
     int idx = 0;
@@ -329,6 +344,62 @@ void GunmanProcessor::loadUserFromState()
     std::lock_guard<std::mutex> g (userLock);
     userIn = a; userTr = b; userNz = c;
     userInName = a ? juce::File (getString ("userIn")).getFileName() : juce::String();
+}
+
+bool GunmanProcessor::hasUserInput() const { std::lock_guard<std::mutex> g (userLock); return userIn != nullptr; }
+
+//==============================================================================
+juce::StringArray GunmanProcessor::getFactoryPresetNames() const
+{
+    juce::StringArray n; for (auto& f : gun::factoryPresets()) n.add (f.name); return n;
+}
+
+juce::File GunmanProcessor::getUserPresetDir() const
+{
+    auto d = library.getRoot().getChildFile ("Presets").getChildFile ("User");
+    if (! library.getRoot().isDirectory()) d = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile ("GUNMAN Presets");
+    d.createDirectory();
+    return d;
+}
+
+juce::Array<juce::File> GunmanProcessor::getUserPresets() const
+{
+    auto f = getUserPresetDir().findChildFiles (juce::File::findFiles, false, "*.gunman");
+    f.sort(); return f;
+}
+
+void GunmanProcessor::loadFactoryPreset (int index)
+{
+    const auto& all = gun::factoryPresets();
+    if (index < 0 || index >= (int) all.size()) return;
+    resetAll();
+    const auto& fp = all[(size_t) index];
+    for (auto& [id, v] : fp.values)
+        if (auto* prm = apvts.getParameter (id)) prm->setValueNotifyingHost (prm->convertTo0to1 (v));
+    for (auto& [key, rel] : fp.samples) apvts.state.setProperty (key, rel, nullptr);
+    syncSelections();
+    presetName = fp.name;
+    invalidate();
+}
+
+bool GunmanProcessor::saveUserPreset (const juce::File& f)
+{
+    auto st = apvts.copyState();
+    st.setProperty ("presetName", f.getFileNameWithoutExtension(), nullptr);
+    auto xml = st.createXml();
+    if (! xml || ! xml->writeTo (f)) return false;
+    presetName = f.getFileNameWithoutExtension();
+    return true;
+}
+
+bool GunmanProcessor::loadUserPreset (const juce::File& f)
+{
+    auto xml = juce::XmlDocument::parse (f);
+    if (! xml || ! xml->hasTagName (apvts.state.getType())) return false;
+    juce::MemoryBlock mb; copyXmlToBinary (*xml, mb);
+    setStateInformation (mb.getData(), (int) mb.getSize());
+    presetName = f.getFileNameWithoutExtension();
+    return true;
 }
 
 void GunmanProcessor::syncSelections()

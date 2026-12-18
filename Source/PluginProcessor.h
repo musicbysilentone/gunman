@@ -55,6 +55,16 @@ public:
     juce::File exportToTemp();
     void randomize();
     void resetAll();
+    bool hasUserInput() const;
+
+    // presets
+    juce::StringArray getFactoryPresetNames() const;
+    void loadFactoryPreset (int index);
+    juce::File getUserPresetDir() const;
+    juce::Array<juce::File> getUserPresets() const;
+    bool saveUserPreset (const juce::File&);
+    bool loadUserPreset (const juce::File&);
+    juce::String presetName { "Hollow Point" };
 
 private:
     void parameterChanged (const juce::String&, float) override { invalidate(); }
